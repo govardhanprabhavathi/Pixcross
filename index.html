@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXCROSS | Design Agency</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="PIXCROSS is a premium design agency specializing in modern, elegant, and corporate web experiences.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="pixel-preloader" class="pixel-preloader">
+        <div id="pixel-grid" class="pixel-grid"></div>
+        <div id="pixel-text-container" class="pixel-text-container">
+            <h1 class="preloader-title">
+                <span style="animation-delay: 0.1s">P</span>
+                <span style="animation-delay: 0.2s">I</span>
+                <span style="animation-delay: 0.3s">X</span>
+                <span style="animation-delay: 0.4s">C</span>
+                <span style="animation-delay: 0.5s">R</span>
+                <span style="animation-delay: 0.6s">O</span>
+                <span style="animation-delay: 0.7s">S</span>
+                <span style="animation-delay: 0.8s">S</span>
+            </h1>
+            <h2 class="preloader-subtitle">DIGITAL DESIGN STUDIO</h2>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="glassy-header">
+        <div class="header-container">
+            <a href="#" class="logo-text">PIXCROSS</a>
+            <button class="menu-btn" aria-label="Toggle Menu">
+                <span class="menu-text">Menu</span>
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="heroSection">
+            <div class="hero-sticky-container">
+                <!-- Background Videos -->
+                <div class="video-container">
+                    <!-- Large Screens -->
+                    <video class="bg-video lg-video" autoplay loop muted playsinline>
+                        <source src="./assets/lg_xl_hero_bg.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <!-- Small Screens -->
+                    <video class="bg-video sm-video" autoplay loop muted playsinline>
+                        <source src="./assets/sm_md_hero_bg.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <!-- Overlay to darken video if needed -->
+                <div class="video-overlay"></div>
+
+                <!-- Centered Fixed Logo -->
+                <div class="hero-logo-container">
+                    <img src="./assets/hero_logo.png" alt="Pixcross Logo" class="hero-logo">
+                    <h2 class="hero-negative-text">Every Pixel With Purpose</h2>
+                </div>
+                
+                <!-- Rolling Text -->
+                <h1 class="hero-rolling-text">Designing Every Pixel</h1>
+
+                <!-- Infinity Logo Carousel -->
+                <div class="hero-logo-carousel">
+                    <div class="carousel-track">
+                        <!-- Group 1 -->
+                        <div class="carousel-group">
+                            <img src="./assets/logo_carousel/logo1.png" alt="Logo 1" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/Logo2.png" alt="Logo 2" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo3.png" alt="Logo 3" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo4.png" alt="Logo 4" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo5.png" alt="Logo 5" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo6.png" alt="Logo 6" class="carousel-logo-img">
+                        </div>
+                        <!-- Group 2 (Duplicate for infinite loop) -->
+                        <div class="carousel-group" aria-hidden="true">
+                            <img src="./assets/logo_carousel/logo1.png" alt="Logo 1" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/Logo2.png" alt="Logo 2" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo3.png" alt="Logo 3" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo4.png" alt="Logo 4" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo5.png" alt="Logo 5" class="carousel-logo-img">
+                            <img src="./assets/logo_carousel/logo6.png" alt="Logo 6" class="carousel-logo-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Future sections will go here -->
+    </main>
+
+    <!-- Script -->
+    <script src="./js/script.js"></script>
+</body>
+</html>

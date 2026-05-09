@@ -1,0 +1,431 @@
+/* ==========================================================================
+   CSS Reset & Variables
+   ========================================================================== */
+:root {
+    /* Colors */
+    --color-bg-dark: #0a0a0a;
+    --color-text-light: #ffffff;
+    --color-glass-bg: rgba(10, 10, 10, 0.4);
+    --color-glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Typography */
+    --font-corporate: 'Montserrat', sans-serif;
+    --font-calligraphy: 'Pinyon Script', cursive;
+
+    /* Spacing & Sizes */
+    --header-height: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    font-family: var(--font-corporate);
+    scroll-behavior: smooth;
+}
+
+/* Typography defaults */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ==========================================================================
+   Preloader
+   ========================================================================== */
+.pixel-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    pointer-events: none;
+    /* Allows interactions underneath once the wipe completes */
+}
+
+.pixel-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    z-index: 10;
+}
+
+.pixel-block {
+    background-color: #ffffff;
+    opacity: 1;
+    transition: opacity 0.05s ease;
+}
+
+.pixel-preloader.wipe-active .pixel-block {
+    opacity: 0;
+}
+
+.pixel-text-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    transition: opacity 0.4s ease;
+}
+
+.pixel-preloader.text-fade-out .pixel-text-container {
+    opacity: 0;
+}
+
+.preloader-title {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 400;
+    color: #1e1e1e;
+    /* Dark text for white background */
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 5px;
+    display: flex;
+    overflow: hidden;
+    /* Hide letters below baseline */
+}
+
+.preloader-title span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%);
+    animation: panUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preloader-subtitle {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+    font-weight: 400;
+    color: #1e1e1e;
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-top: 5px;
+    opacity: 0;
+    filter: blur(10px);
+    animation: blurIn 1s ease forwards 1s;
+}
+
+@keyframes panUp {
+    0% {
+        opacity: 0;
+        transform: translateY(100%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes blurIn {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+    }
+}
+
+/* ==========================================================================
+   Glassy Header
+   ========================================================================== */
+.glassy-header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1400px;
+    height: 30px;
+    border-radius: 10px;
+    z-index: 1000;
+    background: rgba(60, 55, 65, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    width: 100%;
+    height: 100%;
+    padding: 0 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-text {
+    font-family: var(--font-corporate);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px;
+}
+
+.menu-text {
+    font-family: var(--font-corporate);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 12px;
+    width: 18px;
+}
+
+.menu-icon span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text-light);
+    transition: all 0.3s ease;
+}
+
+/* Hover effects for menu */
+.menu-btn:hover .menu-icon span:first-child {
+    transform: translateY(-2px);
+}
+
+.menu-btn:hover .menu-icon span:last-child {
+    transform: translateY(2px);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 200vh;
+    /* Allow scrolling within the hero section */
+}
+
+.hero-sticky-container {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Video */
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Video Overlay (Optional for better text visibility) */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* Centered Logo */
+.hero-logo-container {
+    position: absolute;
+    /* Keeps it in center within the sticky container */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-logo {
+    width: 20vw;
+    max-width: 1200px;
+    height: auto;
+    transition: width 0.1s ease-out;
+}
+
+.hero-negative-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, calc(-50% - 5px));
+    font-family: var(--font-corporate);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 700;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    z-index: 15;
+    text-align: center;
+    pointer-events: none;
+    transition: all 2s ease-out;
+    white-space: nowrap;
+}
+
+/* Rolling Text */
+.hero-rolling-text {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translateY(-50%);
+    font-family: var(--font-corporate);
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 600;
+    color: #ffffff;
+    mix-blend-mode: difference;
+    z-index: 20;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+/* Default (Large Screens) */
+.sm-video {
+    display: none;
+}
+
+.lg-video {
+    display: block;
+}
+
+/* ==========================================================================
+   Logo Carousel
+   ========================================================================== */
+.hero-logo-carousel {
+    position: absolute;
+    bottom: 5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(300px, 50vw, 800px);
+    /* Expanded to show more logos, while maintaining centered aesthetic */
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 10;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.carousel-track {
+    display: inline-flex;
+    width: max-content;
+    animation: scrollCarousel 30s linear infinite;
+}
+
+.carousel-group {
+    display: flex;
+    align-items: center;
+    /* Scaled down responsive gap to fit more logos */
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-right: clamp(1.5rem, 3vw, 3rem);
+    /* Must exactly match gap to ensure a seamless loop */
+}
+
+.carousel-logo-img {
+    height: clamp(15px, 2vw, 25px);
+    /* Significantly scaled down */
+    width: auto;
+    opacity: 0.5;
+    /* Add transparency to match the dark hero aesthetic */
+}
+
+@keyframes scrollCarousel {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Medium & Small Screens (Tablets & Mobile) */
+@media screen and (max-width: 768px) {
+    .header-container {
+        padding: 0 20px;
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+    }
+
+    /* Switch videos */
+    .lg-video {
+        display: none;
+    }
+
+    .sm-video {
+        display: block;
+    }
+
+    /* Make carousel nearly full width on mobile so multiple logos can be seen */
+    .hero-logo-carousel {
+        width: 90%;
+    }
+}
