@@ -212,7 +212,7 @@ a {
 .menu-text {
     font-family: var(--font-corporate);
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -416,7 +416,7 @@ a {
     }
 
     .logo-text {
-        font-size: 1.2rem;
+        font-size: 0.9rem;
     }
 
     /* Switch videos */
