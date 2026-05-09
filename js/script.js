@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Prevent scrolling during preloader
+    document.body.style.overflow = 'hidden';
+
     // Pixel Wipe Preloader Animation
     const pixelPreloader = document.getElementById('pixel-preloader');
     const pixelGrid = document.getElementById('pixel-grid');
@@ -41,6 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 const maxTime = (rows * 0.02 + 0.2 + 0.05) * 1000 + 100;
                 setTimeout(() => {
                     pixelPreloader.style.display = 'none';
+                    // Re-enable scrolling
+                    document.body.style.overflow = 'auto';
                 }, maxTime);
                 
             }, 400);
@@ -110,9 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Move from left: 100% (which is 0vw translation) to far left (e.g. -200vw)
                 const translateX = -(normalizedProgress * 300); 
                 
-                heroRollingText.style.transform = `translateY(-50%) translateX(${translateX}vw)`;
+                heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(${translateX}vw)`;
             } else {
-                heroRollingText.style.transform = `translateY(-50%) translateX(0vw)`;
+                heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(0vw)`;
             }
         }
     });
