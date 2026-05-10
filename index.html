@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIXCROSS | Design Agency</title>
     <!-- SEO Meta Tags -->
-    <meta name="description" content="PIXCROSS is a premium design agency specializing in modern, elegant, and corporate web experiences.">
+    <meta name="description"
+        content="PIXCROSS is a premium design agency specializing in modern, elegant, and corporate web experiences.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
     <!-- Stylesheet -->
     <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
     <!-- Preloader -->
     <div id="pixel-preloader" class="pixel-preloader">
@@ -32,19 +37,18 @@
         </div>
     </div>
 
+
     <!-- Header Section -->
-    <header class="glassy-header">
-        <div class="header-container">
-            <a href="#" class="logo-text">PIXCROSS</a>
-            <button class="menu-btn" aria-label="Toggle Menu">
-                <span class="menu-text">Menu</span>
-                <div class="menu-icon">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </button>
-        </div>
+    <header class="sticky-header">
+        <a href="#" class="logo-text">PIXCROSS®</a>
+        <button class="menu-btn" aria-label="Toggle Menu">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="menu-text">MENU</span>
+        </button>
     </header>
 
     <!-- Main Content -->
@@ -65,7 +69,7 @@
                         Your browser does not support the video tag.
                     </video>
                 </div>
-                
+
                 <!-- Overlay to darken video if needed -->
                 <div class="video-overlay"></div>
 
@@ -74,7 +78,7 @@
                     <img src="./assets/hero_logo.png" alt="Pixcross Logo" class="hero-logo">
                     <h2 class="hero-negative-text">Every Pixel With Purpose</h2>
                 </div>
-                
+
                 <!-- Rolling Text -->
                 <h1 class="hero-rolling-text">Designing Every Pixel</h1>
 
@@ -103,11 +107,88 @@
                 </div>
             </div>
         </section>
-        
-        <!-- Future sections will go here -->
+
+        <!-- Wrapper for content with grid -->
+        <div class="grid-content-wrapper" style="position: relative;">
+            <!-- Global Grid for rest of the website -->
+            <div class="global-grid">
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
+            </div>
+
+            <!-- Logos Reveal Section -->
+        <section class="logos-reveal-section">
+            <div class="logos-reveal-inner">
+                <div class="logo-col">
+                    <div class="logo-track" style="animation-delay: 0s;">
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo1.png" alt="Logo 1"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/Logo2.png" alt="Logo 2"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo3.png" alt="Logo 3"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo4.png" alt="Logo 4"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo1.png" alt="Logo 1"></div>
+                    </div>
+                </div>
+                <div class="logo-col">
+                    <div class="logo-track" style="animation-delay: 0.5s;">
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo5.png" alt="Logo 5"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo6.png" alt="Logo 6"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo1.png" alt="Logo 1"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/Logo2.png" alt="Logo 2"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo5.png" alt="Logo 5"></div>
+                    </div>
+                </div>
+                <div class="logo-col">
+                    <div class="logo-track" style="animation-delay: 1.0s;">
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo3.png" alt="Logo 3"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo4.png" alt="Logo 4"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo5.png" alt="Logo 5"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo6.png" alt="Logo 6"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo3.png" alt="Logo 3"></div>
+                    </div>
+                </div>
+                <div class="logo-col">
+                    <div class="logo-track" style="animation-delay: 1.5s;">
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo2.png" alt="Logo 2"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo1.png" alt="Logo 1"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo6.png" alt="Logo 6"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo5.png" alt="Logo 5"></div>
+                        <div class="logo-item"><img src="./assets/logo_carousel/logo2.png" alt="Logo 2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Are Section -->
+        <section class="who-we-are-section">
+            <div class="who-we-are-inner">
+                <div class="who-we-are-label">[ WHO WE ARE ]</div>
+                <h2 class="scroll-fill-text" id="scrollFillText">
+                    WE BELIEVE GREAT DESIGN ISN’T JUST SEEN. IT SHOULD BUILD PRESENCE, CREATE IMPACT, AND MAKE BRANDS
+                    IMPOSSIBLE TO IGNORE.
+                </h2>
+                
+                <div class="who-we-are-video">
+                    <video autoplay loop muted playsinline>
+                        <source src="./assets/pix.intro.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="who-we-are-description">
+                    <span class="quote-icon">“</span>
+                    <p>For three years, we’ve crafted <strong>hundreds of designs across 10+ companies</strong>, helping brands build stronger visual presence across diverse industries.</p>
+                </div>
+                <div class="who-we-are-spacer"></div>
+            </div>
+        </section>
+
+            <!-- Future sections will go here -->
+        </div>
     </main>
 
     <!-- Script -->
     <script src="./js/script.js"></script>
 </body>
+
 </html>

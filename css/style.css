@@ -84,6 +84,19 @@ a {
 
 .pixel-preloader.wipe-active .pixel-block {
     opacity: 0;
+    animation: pixelFlash 0.3s ease forwards;
+}
+
+@keyframes pixelFlash {
+    0% {
+        opacity: 1;
+        background-color: #ccff00;
+    }
+
+    100% {
+        opacity: 0;
+        background-color: #ffffff;
+    }
 }
 
 .pixel-text-container {
@@ -163,50 +176,47 @@ a {
 }
 
 /* ==========================================================================
-   Glassy Header
+   Sticky Header
    ========================================================================== */
-.glassy-header {
+.sticky-header {
     position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 1400px;
-    height: 30px;
-    border-radius: 10px;
-    z-index: 1000;
-    background: rgba(60, 55, 65, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: all 0.3s ease;
-}
-
-.header-container {
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 100%;
-    padding: 0 25px;
+    padding: 15px 40px;
+    z-index: 1000;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    mix-blend-mode: difference;
+    color: #ffffff;
+    pointer-events: none;
+    /* Let clicks pass through empty space */
+}
+
+.sticky-header a,
+.sticky-header button {
+    pointer-events: auto;
+    /* Enable clicks on interactive elements */
 }
 
 .logo-text {
     font-family: var(--font-corporate);
-    font-size: 0.9rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
+    color: #ffffff;
 }
 
 .menu-btn {
     background: transparent;
     border: none;
-    color: var(--color-text-light);
+    color: #ffffff;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 5px;
 }
 
 .menu-text {
@@ -229,7 +239,7 @@ a {
     display: block;
     width: 100%;
     height: 2px;
-    background-color: var(--color-text-light);
+    background-color: #ffffff;
     transition: all 0.3s ease;
 }
 
@@ -363,6 +373,7 @@ a {
    Logo Carousel
    ========================================================================== */
 .hero-logo-carousel {
+    display: none;
     position: absolute;
     bottom: 5vh;
     left: 50%;
@@ -411,8 +422,8 @@ a {
 
 /* Medium & Small Screens (Tablets & Mobile) */
 @media screen and (max-width: 768px) {
-    .header-container {
-        padding: 0 20px;
+    .sticky-header {
+        padding: 20px 20px;
     }
 
     .logo-text {
@@ -431,5 +442,231 @@ a {
     /* Make carousel nearly full width on mobile so multiple logos can be seen */
     .hero-logo-carousel {
         width: 90%;
+    }
+}
+
+/* ==========================================================================
+   Global Grid Background
+   ========================================================================== */
+.global-grid {
+    position: absolute;
+    top: 0;
+    left: 2.5vw;
+    width: 95vw;
+    height: 100%;
+    display: flex;
+    z-index: 100;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.grid-col {
+    flex: 1;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.grid-col:first-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   Logos Reveal Section
+   ========================================================================== */
+.logos-reveal-section {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background-color: var(--color-bg-dark);
+    z-index: 5;
+    overflow: hidden;
+}
+
+.logos-reveal-inner {
+    margin: 0 auto;
+    width: 96vw;
+    height: 100%;
+    display: flex;
+}
+
+.logos-reveal-section .logo-col {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-track {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    animation: stepRollUp 12s infinite;
+}
+
+.logo-item {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-item img {
+    width: auto;
+    height: clamp(12px, 1.5vw, 25px);
+    opacity: 0.9;
+}
+
+@keyframes stepRollUp {
+
+    0%,
+    20.83% {
+        transform: translateY(0);
+    }
+
+    25%,
+    45.83% {
+        transform: translateY(-80px);
+    }
+
+    50%,
+    70.83% {
+        transform: translateY(-160px);
+    }
+
+    75%,
+    95.83% {
+        transform: translateY(-240px);
+    }
+
+    100% {
+        transform: translateY(-320px);
+    }
+}
+
+/* ==========================================================================
+   Who We Are Section
+   ========================================================================== */
+.who-we-are-section {
+    position: relative;
+    width: 100%;
+    background-color: #f4f4f0;
+    /* Light background to match the style */
+    padding: 15vh 0 10vh 0;
+    /* Padding for top and bottom */
+    z-index: 5;
+}
+
+.who-we-are-inner {
+    margin-left: 2.5vw;
+    width: 95vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    box-sizing: border-box;
+    align-items: start;
+}
+
+.who-we-are-label {
+    grid-column: 1 / 4;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    margin-bottom: 3rem;
+    color: #000;
+    letter-spacing: 1px;
+    transform: translateY(-20px);
+}
+
+.scroll-fill-text {
+    grid-column: 1 / 5;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3.5vw, 3.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0;
+    color: #d0d0d0;
+    /* Initial fallback color before JS override */
+}
+
+.who-we-are-video {
+    grid-column: 1 / 3;
+    margin-top: 5rem;
+    width: 85%;
+    display: flex;
+}
+
+.who-we-are-video video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.who-we-are-description {
+    grid-column: 3 / 5;
+    margin-top: 5rem;
+    position: relative;
+    /* Positioning context for quote */
+}
+
+.quote-icon {
+    position: absolute;
+    right: 100%;
+    /* Pushes icon entirely to the left of the container (Line 3) */
+    margin-right: 1vw;
+    /* Gap between quote and text */
+    font-size: clamp(2rem, 5vw, 6rem);
+    /* Responsive scale */
+    line-height: 0.8;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    top: -0.5rem;
+}
+
+.who-we-are-description p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.8rem, 1.8vw, 2rem);
+    font-weight: 600;
+    color: #888;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.who-we-are-description strong {
+    color: #000;
+    font-weight: 700;
+}
+
+.who-we-are-spacer {
+    height: 150px;
+    grid-column: 1 / 5;
+}
+
+/* ==========================================================================
+   Responsive Who We Are Section
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+    .who-we-are-description {
+        grid-column: 1 / 5;
+        grid-row: 3;
+        /* Move to the row below the scroll text */
+        margin-top: 3rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .quote-icon {
+        position: static;
+        margin-right: 0;
+    }
+
+    .who-we-are-video {
+        grid-column: 1 / 5;
+        grid-row: 4;
+        /* Move below the description */
+        margin-top: 3rem;
+        width: 97%;
     }
 }

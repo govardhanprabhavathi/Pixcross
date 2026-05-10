@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const randomDelay = Math.random() * 0.2; // Up to 200ms randomness
                 
                 block.style.transitionDelay = `${baseDelay + randomDelay}s`;
+                block.style.animationDelay = `${baseDelay + randomDelay}s`;
                 pixelGrid.appendChild(block);
             }
         }
@@ -63,8 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         menuBtn.classList.toggle('active');
     });
 
-    // Handle scroll events for glassy header, logo scaling, and text fade
-    const header = document.querySelector('.glassy-header');
+    // Handle scroll events for logo scaling and text fade
     const heroLogo = document.querySelector('.hero-logo');
     const heroText = document.querySelector('.hero-negative-text');
     const heroRollingText = document.querySelector('.hero-rolling-text');
@@ -72,15 +72,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
-        
-        // Header styling
-        if (scrollY > 50) {
-            header.style.background = 'rgba(60, 55, 65, 0.8)';
-            header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
-        } else {
-            header.style.background = 'rgba(60, 55, 65, 0.4)';
-            header.style.boxShadow = 'none';
-        }
 
         // Calculate progress for hero animations based on scrolling through the hero section
         const maxScroll = heroSection ? (heroSection.offsetHeight - window.innerHeight) : 1000;
@@ -121,4 +112,66 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     });
+
+    // Who We Are Scroll Text Fill Animation - Letter by Letter
+    const scrollFillText = document.getElementById('scrollFillText');
+    if (scrollFillText) {
+        const text = scrollFillText.innerText;
+        scrollFillText.innerHTML = '';
+        scrollFillText.style.background = 'none';
+        scrollFillText.style.webkitTextFillColor = 'initial';
+        scrollFillText.style.color = '#d0d0d0'; // initial fallback
+        
+        const words = text.split(' ');
+        const letters = [];
+        
+        words.forEach(word => {
+            const wordSpan = document.createElement('span');
+            wordSpan.style.display = 'inline-block';
+            wordSpan.style.marginRight = '0.25em'; // Space between words
+            
+            for (let i = 0; i < word.length; i++) {
+                const letterSpan = document.createElement('span');
+                letterSpan.innerText = word[i];
+                letterSpan.style.color = '#d0d0d0'; // Initial color
+                letterSpan.style.transition = 'color 0.15s ease';
+                wordSpan.appendChild(letterSpan);
+                letters.push(letterSpan);
+            }
+            scrollFillText.appendChild(wordSpan);
+        });
+
+        const totalLetters = letters.length;
+        const waveWidth = Math.max(5, totalLetters * 0.35); // 35% of text forms the wave
+        const maxScrollProgress = totalLetters + (waveWidth * 2.5); // Ensure wave completely passes
+        
+        window.addEventListener('scroll', () => {
+            const rect = scrollFillText.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            // Start when top hits bottom of viewport
+            const start = windowHeight;
+            // Finish when bottom hits middle of viewport
+            const end = windowHeight * 0.3; 
+            
+            let progress = (start - rect.top) / (start - end);
+            progress = Math.max(0, Math.min(1, progress));
+            
+            const currentFront = progress * maxScrollProgress;
+            
+            letters.forEach((letter, index) => {
+                const distance = currentFront - index;
+                
+                if (distance < 0) {
+                    letter.style.color = '#d0d0d0'; // Ahead of wave: Light grey
+                } else if (distance < waveWidth) {
+                    letter.style.color = '#ccff00'; // Front of wave: Neon Green
+                } else if (distance < waveWidth * 2) {
+                    letter.style.color = '#333333'; // Middle of wave: Dark Grey
+                } else {
+                    letter.style.color = '#000000'; // Passed wave: Black
+                }
+            });
+        });
+    }
 });
