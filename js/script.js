@@ -86,9 +86,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentWidth = startWidth + (widthScale * progress);
         if (heroLogo) heroLogo.style.width = `${currentWidth}vw`;
 
-        // Text blurs and fades out immediately after two scrolls (around 150px)
+        // Text blurs and fades out based on relative scroll progress rather than hardcoded pixels
         if (heroText) {
-            if (scrollY > 150) {
+            if (progress > 0.08) {
                 heroText.style.opacity = '0';
                 heroText.style.filter = 'blur(15px)';
             } else {
@@ -103,9 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const startProgress = 0.15;
             if (progress > startProgress) {
                 const normalizedProgress = (progress - startProgress) / (1 - startProgress);
-                // Determine translation distance based on screen size (mobile text is much wider relative to viewport)
-                const isMobileScreen = window.innerWidth <= 768;
-                const maxTranslate = isMobileScreen ? 550 : 350; // 550vw for mobile, 350vw for desktop
+                // Dynamically determine translation distance based on actual text width
+                const maxTranslate = (heroRollingText.scrollWidth / window.innerWidth * 100) + 100; // Text width + 100vw to slide off completely
                 const translateX = -(normalizedProgress * maxTranslate);
 
                 heroRollingText.style.setProperty('--roll-x', `${translateX}vw`);

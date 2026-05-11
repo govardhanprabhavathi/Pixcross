@@ -1715,6 +1715,28 @@ a {
         margin-top: 8vh;
     }
 
+    .who-we-are-video {
+        grid-column: 1 / 5;
+        width: 100%;
+        margin-top: 3rem;
+    }
+
+    .who-we-are-content-right {
+        display: contents;
+    }
+
+    .who-we-are-description {
+        grid-column: 1 / 4;
+        margin-top: 2rem;
+    }
+
+    .hire-me-card {
+        grid-column: 1 / 5;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 2rem;
+    }
+
     .testimonials-content {
         display: contents;
     }
