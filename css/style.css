@@ -50,6 +50,7 @@ a {
    Preloader
    ========================================================================== */
 .pixel-preloader {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -222,7 +223,7 @@ a {
 .menu-text {
     font-family: var(--font-corporate);
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -345,8 +346,8 @@ a {
     left: 100%;
     transform: translateY(calc(-50% - 10px));
     font-family: var(--font-corporate);
-    font-size: clamp(4rem, 12vw, 10rem);
-    font-weight: 600;
+    font-size: clamp(5rem, 8vw, 8rem);
+    font-weight: 800;
     color: #ffffff;
     mix-blend-mode: difference;
     z-index: 20;
@@ -427,7 +428,7 @@ a {
     }
 
     .logo-text {
-        font-size: 0.9rem;
+        font-size: 1.2rem;
     }
 
     /* Switch videos */
@@ -442,5 +443,880 @@ a {
     /* Make carousel nearly full width on mobile so multiple logos can be seen */
     .hero-logo-carousel {
         width: 90%;
+    }
+}
+
+/* ==========================================================================
+   Global Grid Background
+   ========================================================================== */
+.global-grid {
+    position: absolute;
+    top: 0;
+    left: 2.5vw;
+    width: 95vw;
+    height: 100%;
+    display: flex;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.grid-col {
+    flex: 1;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.grid-col:first-child {
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   Logos Reveal Section
+   ========================================================================== */
+.logos-reveal-section {
+    position: relative;
+    width: 100%;
+    height: 80px;
+    background-color: var(--color-bg-dark);
+    overflow: hidden;
+}
+
+.logos-reveal-inner {
+    margin: 0 auto;
+    width: 96vw;
+    height: 100%;
+    display: flex;
+    position: relative;
+    z-index: 2;
+}
+
+.logos-reveal-section .logo-col {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-track {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    animation: stepRollUp 12s infinite;
+}
+
+.logo-item {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-item img {
+    width: auto;
+    height: clamp(12px, 1.5vw, 25px);
+    opacity: 0.9;
+}
+
+@keyframes stepRollUp {
+
+    0%,
+    20.83% {
+        transform: translateY(0);
+    }
+
+    25%,
+    45.83% {
+        transform: translateY(-80px);
+    }
+
+    50%,
+    70.83% {
+        transform: translateY(-160px);
+    }
+
+    75%,
+    95.83% {
+        transform: translateY(-240px);
+    }
+
+    100% {
+        transform: translateY(-320px);
+    }
+}
+
+/* ==========================================================================
+   Who We Are Section
+   ========================================================================== */
+.who-we-are-section {
+    position: relative;
+    width: 100%;
+    background-color: #f4f4f0;
+    /* Light background to match the style */
+    padding: 15vh 0 10vh 0;
+    /* Padding for top and bottom */
+}
+
+.who-we-are-inner {
+    margin-left: 2.5vw;
+    width: 95vw;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    box-sizing: border-box;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+}
+
+.who-we-are-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    color: #ccff00;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    margin-bottom: 10vh;
+    position: relative;
+    z-index: 2;
+}
+
+.scroll-fill-text {
+    grid-column: 1 / 5;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 3.5vw, 3.5rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    margin: 0;
+    color: #d0d0d0;
+    /* Initial fallback color before JS override */
+}
+
+.who-we-are-video {
+    grid-column: 1 / 3;
+    margin-top: 5rem;
+    width: 85%;
+    display: flex;
+}
+
+.who-we-are-video video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.who-we-are-description {
+    grid-column: 3 / 5;
+    margin-top: 5rem;
+    position: relative;
+    /* Positioning context for quote */
+}
+
+.quote-icon {
+    position: absolute;
+    right: 100%;
+    /* Pushes icon entirely to the left of the container (Line 3) */
+    margin-right: 1vw;
+    /* Gap between quote and text */
+    font-size: clamp(2rem, 5vw, 6rem);
+    /* Responsive scale */
+    line-height: 0.8;
+    color: #000;
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    top: -0.5rem;
+}
+
+.who-we-are-description p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(0.8rem, 1.8vw, 2rem);
+    font-weight: 600;
+    color: #888;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.who-we-are-description strong {
+    color: #000;
+    font-weight: 700;
+}
+
+.who-we-are-spacer {
+    height: 150px;
+    grid-column: 1 / 5;
+}
+
+/* ==========================================================================
+   Services Section
+   ========================================================================== */
+.services-section {
+    position: relative;
+    width: 100%;
+    background-color: #f4f4f0;
+    padding-top: 10vh;
+}
+
+.services-track {
+    height: 150vh;
+    /* Determines how long the fill animation lasts */
+}
+
+.services-sticky-anchor {
+    position: sticky;
+    top: 35vh;
+    /* Sticks in the middle of the screen */
+    z-index: 10;
+}
+
+.services-inner {
+    margin-left: 2.5vw;
+    width: 95vw;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+}
+
+.services-scroll-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.2rem, 3vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 auto;
+    color: #d0d0d0;
+    will-change: transform;
+}
+
+/* Bento Grid */
+.services-bento-grid {
+    display: flex;
+    gap: 0.8rem;
+    width: 85%;
+    margin: 10vh auto 0 auto;
+    /* Centered, gap between text and layout */
+    padding-bottom: 7vh;
+}
+
+/* Reveal Blur Animation Classes */
+.reveal-blur {
+    opacity: 0;
+    transform: translateY(60px);
+    filter: blur(15px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1), filter 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reveal-blur.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+}
+
+.bento-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 4;
+}
+
+.bento-row-top {
+    display: flex;
+    gap: 0.8rem;
+    height: clamp(200px, 40vh, 400px);
+}
+
+.bento-row-bottom {
+    display: flex;
+    gap: 0.8rem;
+    height: clamp(150px, 30vh, 300px);
+}
+
+.bento-vid-card {
+    flex: 1;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Colors from image */
+.bento-vid-card.c-light-green {
+    background-color: #bcf670;
+    color: #000;
+}
+
+.bento-vid-card.c-dark-grey {
+    background-color: #2b2b2b;
+}
+
+.bento-vid-card.c-neon-green {
+    background-color: #ccff00;
+    color: #000;
+}
+
+.bento-vid-card.c-med-grey {
+    background-color: #6c6c6c;
+}
+
+.bento-vid-card.c-black {
+    background-color: #000000;
+}
+
+.bento-vid-card video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    /* Or 0 until uploaded */
+}
+
+.bento-vid-card span {
+    position: relative;
+    z-index: 2;
+}
+
+/* Right Text Block */
+.bento-right {
+    flex: 1;
+    background-color: #1a1a1a;
+    border-radius: 6px;
+    padding: 2.5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.bento-title {
+    color: #ccff00;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+}
+
+.bento-desc {
+    color: #ffffff;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-weight: 500;
+    margin: 0 0 1.5rem 0;
+}
+
+.bento-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    color: #d0d0d0;
+    z-index: 2;
+}
+
+.bento-list li {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.bento-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #ffffff;
+}
+
+.bento-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 0.3rem 0.4rem 0.4rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    align-self: flex-start;
+    gap: 1rem;
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+
+.bento-btn:hover {
+    transform: scale(1.05);
+}
+
+.bento-btn-icon svg {
+    transition: transform 0.3s ease;
+}
+
+.bento-btn:hover .bento-btn-icon svg {
+    transform: rotate(45deg);
+}
+
+.bento-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.bento-metallic-img {
+    position: absolute;
+    bottom: -30%;
+    right: -30%;
+    width: 140%;
+    max-width: none;
+    object-fit: contain;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Responsive Who We Are Section
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+    .who-we-are-description {
+        grid-column: 1 / 4;
+        grid-row: 3;
+        /* Move to the row below the scroll text */
+        margin-top: 3rem;
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .quote-icon {
+        position: static;
+        margin-right: 0;
+    }
+
+    .who-we-are-video {
+        grid-column: 1 / 5;
+        grid-row: 4;
+        /* Move below the description */
+        margin-top: 3rem;
+        width: 97%;
+    }
+}
+
+/* ==========================================================================
+   Responsive Bento Grid
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+    .services-bento-grid {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    .bento-left {
+        width: 100%;
+        flex: none;
+    }
+
+    .bento-right {
+        width: 100%;
+        flex: none;
+        padding: 3rem 2rem;
+    }
+
+    .bento-metallic-img {
+        width: 80%;
+        right: -10%;
+        bottom: -20%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .services-bento-grid {
+        width: 95%;
+        gap: 15px;
+    }
+
+    .bento-left {
+        gap: 10px;
+    }
+
+    .bento-row-top {
+        flex-direction: row;
+        height: 160px;
+        gap: 10px;
+    }
+
+    .bento-row-top .bento-vid-card {
+        height: 100%;
+        flex: 1;
+    }
+
+    .bento-row-bottom {
+        flex-direction: row;
+        flex-wrap: wrap;
+        height: auto;
+        gap: 10px;
+    }
+
+    .bento-row-bottom .bento-vid-card {
+        flex: 1 1 40%;
+        height: 160px;
+    }
+
+    .bento-vid-card {
+        font-size: 1rem;
+    }
+
+    .bento-right {
+        padding: 2rem 1.5rem;
+    }
+
+    .bento-title {
+        font-size: 1.4rem;
+    }
+
+    .bento-desc {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .bento-list li {
+        font-size: 0.9rem;
+    }
+
+    .bento-metallic-img {
+        width: 120%;
+        right: -40%;
+        bottom: -60%;
+    }
+}
+
+/* ==========================================================================
+   Text Carousel
+   ========================================================================== */
+.text-carousel-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 3vh 0;
+    position: relative;
+    z-index: 2;
+    margin-top: 5vh;
+}
+
+.text-carousel-track {
+    display: inline-flex;
+    width: max-content;
+    animation: scrollTextCarousel 30s linear infinite;
+}
+
+.text-carousel-group {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.text-carousel-group span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 900;
+    color: #000000;
+    text-transform: capitalize;
+}
+
+.text-carousel-group span.dot {
+    display: inline-block;
+    width: clamp(10px, 1.5vw, 15px);
+    height: clamp(10px, 1.5vw, 15px);
+    background-color: #ccff00;
+    border-radius: 50%;
+}
+
+@keyframes scrollTextCarousel {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   Selected Work Section
+   ========================================================================== */
+.selected-work-section {
+    padding: 10vh 0;
+    text-align: center;
+    background-color: #f4f4f0;
+    overflow: hidden;
+    position: relative;
+}
+
+.selected-work-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    color: #ccff00;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    margin-bottom: 10vh;
+    position: relative;
+    z-index: 2;
+}
+
+.sw-carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: clamp(300px, 50vh, 550px);
+    perspective: 1500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.sw-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.sw-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(250px, 45vw, 650px);
+    height: clamp(160px, 30vw, 420px);
+    overflow: hidden;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease, z-index 0s;
+    opacity: 0;
+    z-index: 1;
+    transform: translate(-50%, -50%) translateX(0) scale(0.8) translateZ(-100px);
+}
+
+.sw-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Slide States */
+.sw-slide.active {
+    opacity: 1;
+    z-index: 3;
+    transform: translate(-50%, -50%) translateX(0) scale(1) translateZ(0);
+}
+
+.sw-slide.prev {
+    opacity: 1;
+    z-index: 2;
+    transform: translate(-50%, -50%) translateX(-65%) scale(0.8) translateZ(-100px);
+}
+
+.sw-slide.next {
+    opacity: 1;
+    z-index: 2;
+    transform: translate(-50%, -50%) translateX(65%) scale(0.8) translateZ(-100px);
+}
+
+/* Hidden slides */
+.sw-slide.hidden-left {
+    opacity: 0;
+    z-index: 1;
+    transform: translate(-50%, -50%) translateX(-130%) scale(0.6) translateZ(-200px);
+}
+
+.sw-slide.hidden-right {
+    opacity: 0;
+    z-index: 1;
+    transform: translate(-50%, -50%) translateX(130%) scale(0.6) translateZ(-200px);
+}
+
+.sw-btn-container {
+    margin-top: 12vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.sw-btn {
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000;
+}
+
+.sw-btn .bento-btn-icon {
+    background-color: #ccff00;
+    color: #000;
+}
+
+.sw-btn:hover {
+    background-color: #ccff00;
+    color: #000000;
+    border-color: #ccff00;
+}
+
+.sw-btn:hover .bento-btn-icon {
+    background-color: #000;
+    color: #ccff00;
+}
+
+/* ==========================================================================
+   Why Choose Us Section
+   ========================================================================== */
+.why-choose-us-section {
+    position: relative;
+    width: 100%;
+    height: 300vh;
+    /* Scroll track height */
+    background-color: #f4f4f0;
+}
+
+.wcu-sticky-wrapper {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.wcu-inner {
+    width: 90%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: clamp(1.5rem, 3vh, 3rem);
+}
+
+.wcu-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0px;
+    margin: 0;
+}
+
+.wcu-dynamic-text-container {
+    height: clamp(60px, 10vh, 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.wcu-dynamic-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    color: #d0d0d0;
+    /* Initial color before fill */
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin: 0;
+    line-height: 1.1;
+    will-change: opacity;
+}
+
+/* Fade Out Animation */
+.wcu-fade-out {
+    animation: wcuFadeOut 0.3s ease-in forwards;
+}
+
+@keyframes wcuFadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.wcu-timeline-container {
+    position: relative;
+    width: 100%;
+    margin-top: clamp(2rem, 5vh, 6rem);
+    display: flex;
+    justify-content: center;
+}
+
+.wcu-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.wcu-curve-fill {
+    will-change: stroke-dashoffset;
+}
+
+.wcu-dot {
+    transition: fill 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .selected-work-section {
+        padding: 8vh 0;
+    }
+
+    .selected-work-title {
+        margin-bottom: 6vh;
+    }
+
+    .sw-btn-container {
+        margin-top: 8vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .selected-work-section {
+        padding: 6vh 0;
+    }
+
+    .selected-work-title {
+        margin-bottom: 4vh;
+    }
+
+    .sw-btn-container {
+        margin-top: 5vh;
+    }
+
+    .sw-slide.prev {
+        transform: translate(-50%, -50%) translateX(-80%) scale(0.85) translateZ(-100px);
+    }
+
+    .sw-slide.next {
+        transform: translate(-50%, -50%) translateX(80%) scale(0.85) translateZ(-100px);
     }
 }

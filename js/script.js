@@ -1,30 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Prevent scrolling during preloader
-    document.body.style.overflow = 'hidden';
+    // document.body.style.overflow = 'hidden'; // Disabled
 
     // Pixel Wipe Preloader Animation
     const pixelPreloader = document.getElementById('pixel-preloader');
     const pixelGrid = document.getElementById('pixel-grid');
-    if (pixelPreloader && pixelGrid) {
+    if (false && pixelPreloader && pixelGrid) { // Disabled
         const blockSize = 20; // Reduced size to significantly increase the number of pixels
         const cols = Math.ceil(window.innerWidth / blockSize);
-        const rows = Math.ceil(window.innerHeight / blockSize);
-        
+        const rows = Math.ceil(window.innerHesight / blockSize);
+
         // Generate 2D grid of blocks
         for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
                 const block = document.createElement('div');
                 block.classList.add('pixel-block');
-                
+
                 // Calculate size based on exact viewport percentages to perfectly fill the screen
                 block.style.width = `${100 / cols}vw`;
                 block.style.height = `${100 / rows}vh`;
-                
+
                 // Delay calculation: Bottom rows disappear first, plus randomness for jagged edges
                 const rowFromBottom = (rows - 1) - r;
                 const baseDelay = rowFromBottom * 0.02; // 20ms stagger per row (reduced because there are more rows)
                 const randomDelay = Math.random() * 0.2; // Up to 200ms randomness
-                
+
                 block.style.transitionDelay = `${baseDelay + randomDelay}s`;
                 block.style.animationDelay = `${baseDelay + randomDelay}s`;
                 pixelGrid.appendChild(block);
@@ -36,11 +36,11 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => {
             // 2. Fade out the text
             pixelPreloader.classList.add('text-fade-out');
-            
+
             // 3. Wait 0.4s for text to fade, then trigger the 2D wipe
             setTimeout(() => {
                 pixelPreloader.classList.add('wipe-active');
-                
+
                 // 4. Calculate exactly when the very last pixel will finish animating, then hide preloader
                 const maxTime = (rows * 0.02 + 0.2 + 0.05) * 1000 + 100;
                 setTimeout(() => {
@@ -48,15 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Re-enable scrolling
                     document.body.style.overflow = 'auto';
                 }, maxTime);
-                
+
             }, 400);
-            
+
         }, 2500);
     }
 
     // Menu button interaction
     const menuBtn = document.querySelector('.menu-btn');
-    
+
     menuBtn.addEventListener('click', () => {
         // Toggle menu logic will go here
         console.log('Menu clicked');
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroText = document.querySelector('.hero-negative-text');
     const heroRollingText = document.querySelector('.hero-rolling-text');
     const heroSection = document.getElementById('heroSection');
-    
+
     window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
 
@@ -104,8 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (progress > startProgress) {
                 const normalizedProgress = (progress - startProgress) / (1 - startProgress);
                 // Move from left: 100% (which is 0vw translation) to far left (e.g. -200vw)
-                const translateX = -(normalizedProgress * 300); 
-                
+                const translateX = -(normalizedProgress * 300);
+
                 heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(${translateX}vw)`;
             } else {
                 heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(0vw)`;
@@ -121,15 +121,15 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollFillText.style.background = 'none';
         scrollFillText.style.webkitTextFillColor = 'initial';
         scrollFillText.style.color = '#d0d0d0'; // initial fallback
-        
+
         const words = text.split(' ');
         const letters = [];
-        
+
         words.forEach(word => {
             const wordSpan = document.createElement('span');
             wordSpan.style.display = 'inline-block';
             wordSpan.style.marginRight = '0.25em'; // Space between words
-            
+
             for (let i = 0; i < word.length; i++) {
                 const letterSpan = document.createElement('span');
                 letterSpan.innerText = word[i];
@@ -144,25 +144,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalLetters = letters.length;
         const waveWidth = Math.max(5, totalLetters * 0.35); // 35% of text forms the wave
         const maxScrollProgress = totalLetters + (waveWidth * 2.5); // Ensure wave completely passes
-        
+
         window.addEventListener('scroll', () => {
             const rect = scrollFillText.getBoundingClientRect();
             const windowHeight = window.innerHeight;
-            
+
             // Start when top hits bottom of viewport
             const start = windowHeight;
             // Finish when bottom hits middle of viewport
-            const end = windowHeight * 0.3; 
-            
+            const end = windowHeight * 0.3;
+
             let progress = (start - rect.top) / (start - end);
             progress = Math.max(0, Math.min(1, progress));
-            
+
             const currentFront = progress * maxScrollProgress;
-            
+
             letters.forEach((letter, index) => {
                 const distance = currentFront - index;
-                
-                if (distance < 0) {
+
+                if (distance <= 0) {
                     letter.style.color = '#d0d0d0'; // Ahead of wave: Light grey
                 } else if (distance < waveWidth) {
                     letter.style.color = '#ccff00'; // Front of wave: Neon Green
@@ -172,6 +172,386 @@ document.addEventListener('DOMContentLoaded', () => {
                     letter.style.color = '#000000'; // Passed wave: Black
                 }
             });
+        });
+    }
+
+    // Services Scroll Text Fill
+    const servicesText = document.getElementById('servicesScrollText');
+    if (servicesText) {
+        const text = servicesText.innerText;
+        servicesText.innerHTML = '';
+        servicesText.style.background = 'none';
+        servicesText.style.webkitTextFillColor = 'initial';
+        servicesText.style.color = '#d0d0d0';
+
+        const lines = text.split('\n');
+        const servicesLetters = [];
+
+        lines.forEach(lineText => {
+            if (!lineText.trim()) return;
+            const lineSpan = document.createElement('span');
+            lineSpan.style.display = 'block'; // Force new line
+            const words = lineText.trim().split(' ');
+
+            words.forEach(word => {
+                const wordSpan = document.createElement('span');
+                wordSpan.style.display = 'inline-block';
+                wordSpan.style.marginRight = '0.25em';
+
+                for (let i = 0; i < word.length; i++) {
+                    const letterSpan = document.createElement('span');
+                    letterSpan.innerText = word[i];
+                    letterSpan.style.color = '#d0d0d0';
+                    letterSpan.style.transition = 'color 0.15s ease';
+                    wordSpan.appendChild(letterSpan);
+                    servicesLetters.push(letterSpan);
+                }
+                lineSpan.appendChild(wordSpan);
+            });
+            servicesText.appendChild(lineSpan);
+        });
+
+        const totalLetters = servicesLetters.length;
+        const waveWidth = Math.max(5, totalLetters * 0.35);
+        const maxScrollProgress = totalLetters + (waveWidth * 2.5);
+
+        const track = document.getElementById('servicesTrack');
+
+        window.addEventListener('scroll', () => {
+            const rect = track.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            // The sticky anchor locks when the top of the track hits 15vh.
+            const stickyPoint = windowHeight * 0.15;
+            const anchorHeight = servicesText.offsetHeight;
+            const scrollableDistance = rect.height - anchorHeight;
+
+            // Distance scrolled past the point where the anchor sticks
+            const scrolled = stickyPoint - rect.top;
+
+            // Phase 1: Text Fill (0vh to 100vh of scroll)
+            const fillStart = 0;
+            const fillEnd = windowHeight * 1.0; // Fill over 1 full viewport of scrolling
+            let fillProgress = 0;
+            if (scrolled > fillStart) {
+                fillProgress = (scrolled - fillStart) / (fillEnd - fillStart);
+                fillProgress = Math.max(0, Math.min(1, fillProgress));
+            }
+
+            const currentFront = fillProgress * maxScrollProgress;
+
+            servicesLetters.forEach((letter, index) => {
+                const distance = currentFront - index;
+                if (distance <= 0) {
+                    letter.style.color = '#d0d0d0';
+                } else if (distance < waveWidth) {
+                    letter.style.color = '#ccff00';
+                } else if (distance < waveWidth * 2) {
+                    letter.style.color = '#333333';
+                } else {
+                    letter.style.color = '#000000';
+                }
+            });
+            // Text no longer sticks to top, it stays in middle until track ends, then scrolls up!
+        });
+    }
+
+    // Intersection Observer for Bento Grid Reveal Blur
+    const revealElements = document.querySelectorAll('.reveal-blur');
+
+    const revealOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+                // Add staggered delay based on order
+                setTimeout(() => {
+                    entry.target.classList.add('visible');
+                }, index * 150); // 150ms delay between each tile
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, revealOptions);
+
+    revealElements.forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // Selected Work Title Fill Animation (One-Way)
+    const swTitle = document.getElementById('swTitle');
+    if (swTitle) {
+        const text = swTitle.innerText;
+        swTitle.innerHTML = '';
+        swTitle.style.background = 'none';
+        swTitle.style.webkitTextFillColor = 'initial';
+        swTitle.style.color = '#d0d0d0'; // initial fallback
+
+        const words = text.split(' ');
+        const letters = [];
+
+        words.forEach(word => {
+            const wordSpan = document.createElement('span');
+            wordSpan.style.display = 'inline-block';
+            wordSpan.style.marginRight = '0.25em';
+
+            for (let i = 0; i < word.length; i++) {
+                const letterSpan = document.createElement('span');
+                letterSpan.innerText = word[i];
+                letterSpan.style.color = '#d0d0d0'; // Initial color
+                letterSpan.style.transition = 'color 0.15s ease';
+                wordSpan.appendChild(letterSpan);
+                letters.push(letterSpan);
+            }
+            swTitle.appendChild(wordSpan);
+        });
+
+        const totalLetters = letters.length;
+        const waveWidth = Math.max(3, totalLetters * 0.35);
+        const maxScrollProgress = totalLetters + (waveWidth * 2.5);
+        let highestProgress = 0; // Track the maximum progress reached
+
+        window.addEventListener('scroll', () => {
+            const rect = swTitle.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            const start = windowHeight;
+            const end = windowHeight * 0.4; // Finishes filling when 40% from top
+
+            let currentProgress = (start - rect.top) / (start - end);
+            currentProgress = Math.max(0, Math.min(1, currentProgress));
+
+            // Only allow progress to move forward
+            if (currentProgress > highestProgress) {
+                highestProgress = currentProgress;
+            }
+
+            const currentFront = highestProgress * maxScrollProgress;
+
+            letters.forEach((letter, index) => {
+                const distance = currentFront - index;
+
+                if (distance <= 0) {
+                    letter.style.color = '#d0d0d0'; // Ahead: Light grey
+                } else if (distance < waveWidth) {
+                    letter.style.color = '#ccff00'; // Front: Neon Green
+                } else if (distance < waveWidth * 2) {
+                    letter.style.color = '#333333'; // Middle: Dark Grey
+                } else {
+                    letter.style.color = '#000000'; // Passed: Black
+                }
+            });
+        });
+    }
+
+    // Selected Work Carousel
+    const swSlides = document.querySelectorAll('.sw-slide');
+    if (swSlides.length > 0) {
+        let currentIndex = 0;
+        const totalSlides = swSlides.length;
+
+        function updateCarousel() {
+            swSlides.forEach((slide, index) => {
+                slide.className = 'sw-slide'; // Reset classes
+                
+                // Calculate relative positions
+                let diff = (index - currentIndex + totalSlides) % totalSlides;
+                
+                if (diff === 0) {
+                    slide.classList.add('active');
+                } else if (diff === 1) {
+                    slide.classList.add('next');
+                } else if (diff === totalSlides - 1) {
+                    slide.classList.add('prev');
+                } else if (diff === 2) {
+                    slide.classList.add('hidden-right');
+                } else {
+                    slide.classList.add('hidden-left');
+                }
+            });
+        }
+
+        // Initialize
+        updateCarousel();
+
+        // Auto switch every 2.8s (2s stay + 0.8s transition)
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }, 2800);
+    }
+
+    // Why Choose Us Section Logic
+    const wcuSection = document.getElementById('wcuSection');
+    const wcuCurveFill = document.getElementById('wcuCurveFill');
+    const wcuCurveBase = document.getElementById('wcuCurveBase');
+    const wcuDots = document.querySelectorAll('.wcu-dot');
+    const wcuDynamicText = document.getElementById('wcuDynamicText');
+
+    if (wcuSection && wcuCurveFill && wcuCurveBase && wcuDots.length > 0 && wcuDynamicText) {
+        const wcuTexts = [
+            "Strategy-driven design",
+            "Fast turnaround",
+            "Pixel-perfect execution",
+            "Modern aesthetics",
+            "Scalable systems",
+            "Consistent branding"
+        ];
+
+        let activeDotIndex = -1;
+        let isAnimatingOut = false;
+        let letterSpans = [];
+        let totalLetters = 0;
+        let waveWidth = 0;
+        let maxScrollProgress = 0;
+
+        // Dot milestones along the SVG path - equally spaced by 16% arc length
+        const dotMilestones = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9];
+        
+        let curveLength = 0;
+
+        function positionDots() {
+            curveLength = wcuCurveBase.getTotalLength();
+            wcuCurveFill.style.strokeDasharray = curveLength;
+            wcuDots.forEach((dot, index) => {
+                const point = wcuCurveBase.getPointAtLength(curveLength * dotMilestones[index]);
+                dot.setAttribute('cx', point.x);
+                dot.setAttribute('cy', point.y);
+            });
+        }
+        
+        // Initial positioning
+        positionDots();
+        window.addEventListener('resize', () => {
+            positionDots();
+            window.dispatchEvent(new Event('scroll'));
+        });
+
+        function setupTextFill(text) {
+            wcuDynamicText.innerHTML = '';
+            if (!text) {
+                letterSpans = [];
+                totalLetters = 0;
+                waveWidth = 0;
+                maxScrollProgress = 0;
+                return;
+            }
+            
+            const words = text.split(' ');
+            letterSpans = [];
+
+            words.forEach(word => {
+                const wordSpan = document.createElement('span');
+                wordSpan.style.display = 'inline-block';
+                wordSpan.style.marginRight = '0.3em';
+
+                for (let i = 0; i < word.length; i++) {
+                    const letterSpan = document.createElement('span');
+                    letterSpan.innerText = word[i];
+                    letterSpan.style.color = '#d0d0d0'; // Initial color
+                    letterSpan.style.transition = 'color 0.15s ease';
+                    wordSpan.appendChild(letterSpan);
+                    letterSpans.push(letterSpan);
+                }
+                wcuDynamicText.appendChild(wordSpan);
+            });
+
+            totalLetters = letterSpans.length;
+            waveWidth = Math.max(3, totalLetters * 0.35);
+            maxScrollProgress = totalLetters + (waveWidth * 2.5);
+        }
+
+        // Initialize with empty text
+        setupTextFill('');
+        activeDotIndex = -1;
+
+        window.addEventListener('scroll', () => {
+            const rect = wcuSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+
+            const totalScroll = rect.height - windowHeight;
+            let progress = -rect.top / totalScroll;
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Animate SVG line fill (drawing black line over neon green)
+            wcuCurveFill.style.strokeDashoffset = curveLength - (curveLength * progress);
+
+            // Determine active dot based on milestones
+            let currentDotIndex = -1;
+            for (let i = 0; i < dotMilestones.length; i++) {
+                if (progress >= dotMilestones[i]) {
+                    currentDotIndex = i;
+                }
+            }
+
+            // Handle Text Swapping
+            if (currentDotIndex !== activeDotIndex) {
+                if (!isAnimatingOut) {
+                    isAnimatingOut = true;
+                    
+                    const hasText = wcuDynamicText.innerHTML !== '';
+                    
+                    if (hasText) {
+                        wcuDynamicText.classList.add('wcu-fade-out');
+                    }
+
+                    setTimeout(() => {
+                        wcuDynamicText.classList.remove('wcu-fade-out');
+                        activeDotIndex = currentDotIndex;
+                        
+                        if (activeDotIndex !== -1) {
+                            setupTextFill(wcuTexts[activeDotIndex]);
+                        } else {
+                            setupTextFill('');
+                        }
+                        
+                        isAnimatingOut = false;
+                        window.dispatchEvent(new Event('scroll'));
+                    }, hasText ? 300 : 0);
+                }
+            }
+
+            // Update Dot styling
+            wcuDots.forEach((dot, index) => {
+                // The dot is activated if progress has passed its milestone
+                if (progress >= dotMilestones[index]) {
+                    dot.setAttribute('fill', '#ccff00');
+                } else {
+                    dot.setAttribute('fill', '#000000');
+                }
+            });
+
+            // Update Color Fill Effect on active text
+            if (!isAnimatingOut && letterSpans.length > 0) {
+                const startProgress = dotMilestones[activeDotIndex];
+                const endProgress = activeDotIndex < 5 ? dotMilestones[activeDotIndex + 1] : 1.0;
+                const interval = endProgress - startProgress;
+
+                let localProgress = 0;
+                if (progress >= startProgress) {
+                     localProgress = (progress - startProgress) / interval;
+                }
+                localProgress = Math.max(0, Math.min(1, localProgress));
+
+                const currentFront = localProgress * maxScrollProgress;
+
+                letterSpans.forEach((letter, index) => {
+                    const distance = currentFront - index;
+
+                    if (distance <= 0) {
+                        letter.style.color = '#d0d0d0'; // Ahead: Light grey
+                    } else if (distance < waveWidth) {
+                        letter.style.color = '#ccff00'; // Front: Neon Green
+                    } else if (distance < waveWidth * 2) {
+                        letter.style.color = '#333333'; // Middle: Dark Grey
+                    } else {
+                        letter.style.color = '#000000'; // Passed: Black
+                    }
+                });
+            }
         });
     }
 });
