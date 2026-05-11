@@ -24,11 +24,13 @@
 
 html,
 body {
+    margin: 0;
+    padding: 0;
     width: 100%;
-    background-color: var(--color-bg-dark);
-    color: var(--color-text-light);
-    font-family: var(--font-corporate);
-    scroll-behavior: smooth;
+    overflow-x: clip; /* clip prevents horizontal scroll without breaking position: sticky on iOS */
+    background-color: var(--color-bg-light);
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
 }
 
 /* Typography defaults */
@@ -427,8 +429,8 @@ a {
 /* Medium & Small Screens (Tablets & Mobile) */
 @media screen and (max-width: 768px) {
     .hero-section {
-        height: 350vh;
-        /* Increased scroll room for mobile */
+        height: 250vh;
+        /* Reduced from 350vh to match the new text animation speed and remove excessive scroll gap */
     }
 
     .sticky-header {
@@ -839,8 +841,9 @@ a {
 
 .services-sticky-anchor {
     position: sticky;
-    top: 35vh;
-    /* Sticks in the middle of the screen */
+    top: 50vh;
+    transform: translateY(-50%);
+    /* Sticks exactly in the true vertical center of the screen */
     z-index: 10;
 }
 
@@ -1838,6 +1841,51 @@ a {
 
     .tr-stat h3 {
         font-size: 2rem;
+    }
+
+    /* Hire Me Card overrides */
+    .hmc-top {
+        padding: 1rem;
+    }
+    
+    .hmc-avatar {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .hmc-profile {
+        gap: 0.6rem;
+    }
+    
+    .hmc-name {
+        font-size: 0.95rem;
+    }
+    
+    .hmc-status-text {
+        font-size: 0.7rem;
+    }
+    
+    .hmc-header {
+        font-size: 0.7rem;
+    }
+    
+    .hmc-btn {
+        padding: 0.3rem 0.3rem 0.3rem 0.8rem;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .hmc-btn-icon {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .hmc-bottom {
+        padding: 1.5rem 1rem 0.6rem 1rem;
+    }
+    
+    .hmc-bottom-text {
+        font-size: 0.85rem;
     }
 
     .tr-stat p {
