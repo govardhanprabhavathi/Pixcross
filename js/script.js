@@ -354,6 +354,8 @@ document.addEventListener('DOMContentLoaded', () => {
     applyOneTimeScrollFill('swTitle');
     applyOneTimeScrollFill('wcuTitle');
     applyOneTimeScrollFill('testTitle');
+    applyOneTimeScrollFill('roTitleFill');
+    applyOneTimeScrollFill('fTitleFill');
 
     // Selected Work Carousel
     const swSlides = document.querySelectorAll('.sw-slide');
@@ -580,4 +582,144 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTime();
         setInterval(updateTime, 1000); // Update every second
     }
+
+    // Newsletter Form Submission Logic
+    const newsletterForm = document.getElementById('newsletterForm');
+    const fSubmitBtn = document.getElementById('fSubmitBtn');
+
+    if (newsletterForm && fSubmitBtn) {
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Prevent page reload
+
+            const nameInput = document.getElementById('fName');
+            const emailInput = document.getElementById('fEmail');
+            const termsInput = document.getElementById('fTerms');
+
+            // Basic validation check
+            if (nameInput.value.trim() !== '' && emailInput.checkValidity() && termsInput.checked) {
+                
+                // Update Button State to 'THANK YOU'
+                fSubmitBtn.classList.add('success');
+                const btnText = fSubmitBtn.querySelector('.f-btn-text');
+                if (btnText) {
+                    btnText.textContent = 'THANK YOU';
+                }
+
+                // Blast Party Pops (Confetti)
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 150,
+                        spread: 100,
+                        origin: { y: 0.6 },
+                        colors: ['#ccff00', '#1e1e1e', '#ffffff'],
+                        zIndex: 10000
+                    });
+                }
+
+                // Disable inputs to prevent resubmission
+                nameInput.disabled = true;
+                emailInput.disabled = true;
+                termsInput.disabled = true;
+                fSubmitBtn.style.pointerEvents = 'none';
+            }
+        });
+    }
 });
+
+
+    // ASCII Art Generator for PIXCROSS
+    const asciiContainer = document.getElementById('asciiArtContainer');
+    if (asciiContainer) {
+        const cols = 150;
+        const rows = 35;
+        const canvas = document.createElement('canvas');
+        canvas.width = cols;
+        canvas.height = rows;
+        const ctx = canvas.getContext('2d');
+        
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, cols, rows);
+        
+        // Calculate perfect font size
+        ctx.font = '900 100px "Arial Black", Arial, sans-serif';
+        const textWidth = ctx.measureText('PIXCROSS').width;
+        const scale = (cols - 10) / textWidth;
+        const finalFontSize = Math.floor(100 * scale);
+        
+        ctx.fillStyle = 'black';
+        ctx.font = `900 ${finalFontSize}px "Arial Black", Arial, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('PIXCROSS', cols / 2, rows / 2 + 2);
+        
+        const imageData = ctx.getImageData(0, 0, cols, rows).data;
+        const asciiCharsList = '!@#$%^&*()_+-=[]{}|;:,.<>?/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        
+        let htmlRows = [];
+        
+        for (let y = 0; y < rows; y++) {
+            let rowHtml = '';
+            let hasText = false;
+            for (let x = 0; x < cols; x++) {
+                const index = (y * cols + x) * 4;
+                const r = imageData[index]; // red channel
+                
+                if (r < 128) {
+                    const randomChar = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+                    rowHtml += `<span class="tiny-char" data-x="${x}" data-y="${y}">${randomChar}</span>`;
+                    hasText = true;
+                } else {
+                    rowHtml += ' ';
+                }
+            }
+            if (hasText) {
+                htmlRows.push(`<div>${rowHtml}</div>`);
+            }
+        }
+        
+        let html = '<div class="ascii-art-container">' + htmlRows.join('') + '</div>';
+        
+        asciiContainer.innerHTML = html;
+        
+        // Build character coordinate map for quick nearby lookups
+        const charMap = {};
+        const tinyChars = asciiContainer.querySelectorAll('.tiny-char');
+        tinyChars.forEach(char => {
+            charMap[`${char.dataset.x},${char.dataset.y}`] = char;
+        });
+        
+        if (tinyChars.length > 0) {
+            // Continuous flickering
+            setInterval(() => {
+                const flickerCount = Math.max(1, Math.floor(tinyChars.length * 0.05));
+                for (let i = 0; i < flickerCount; i++) {
+                    const randomSpan = tinyChars[Math.floor(Math.random() * tinyChars.length)];
+                    randomSpan.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+                }
+            }, 50);
+
+            // Clean nearby glow hover effect
+            asciiContainer.addEventListener('mouseover', (e) => {
+                if (e.target.classList.contains('tiny-char')) {
+                    const cx = parseInt(e.target.dataset.x);
+                    const cy = parseInt(e.target.dataset.y);
+                    const radius = 2; // Radius of characters to glow
+                    
+                    e.target.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+                    
+                    for(let dx = -radius; dx <= radius; dx++) {
+                        for(let dy = -radius; dy <= radius; dy++) {
+                            const char = charMap[`${cx+dx},${cy+dy}`];
+                            if (char) {
+                                char.classList.add('hover-glow');
+                                setTimeout(() => {
+                                    char.classList.remove('hover-glow');
+                                }, 300);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
