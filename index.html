@@ -163,7 +163,7 @@
             <!-- Who We Are Section -->
             <section class="who-we-are-section">
                 <div class="who-we-are-inner">
-                    <div class="who-we-are-label">[ WHO WE ARE ]</div>
+                    <div class="who-we-are-label" id="whoWeAreTitle">[ WHO WE ARE ]</div>
                     <h2 class="scroll-fill-text" id="scrollFillText">
                         WE BELIEVE GREAT DESIGN ISN’T JUST SEEN. IT SHOULD BUILD PRESENCE, CREATE IMPACT, AND MAKE
                         BRANDS
@@ -176,10 +176,62 @@
                         </video>
                     </div>
 
-                    <div class="who-we-are-description">
-                        <span class="quote-icon">“</span>
-                        <p>For three years, we’ve crafted <strong>hundreds of designs across 10+ companies</strong>,
-                            helping brands build stronger visual presence across diverse industries.</p>
+                    <div class="who-we-are-content-right">
+                        <div class="who-we-are-description">
+                            <span class="quote-icon">“</span>
+                            <p>For three years, we’ve crafted <strong>hundreds of designs across 10+ companies</strong>,
+                                helping brands build stronger visual presence across diverse industries.</p>
+                        </div>
+
+                        <div class="hire-me-card">
+                            <div class="hmc-top">
+                                <div class="hmc-header">
+                                    <span class="hmc-role">Graphic Designer, Lead</span>
+                                    <span class="hmc-time" id="realTimeClock">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <polyline points="12 6 12 12 16 14"></polyline>
+                                        </svg>
+                                        <span class="time-text">7:30PM</span>
+                                    </span>
+                                </div>
+                                <div class="hmc-main">
+                                    <div class="hmc-profile">
+                                        <div class="hmc-avatar">
+                                            <img src="./assets/profile.jpeg" alt="Govardhan Yasani">
+                                        </div>
+                                        <div class="hmc-info">
+                                            <h3 class="hmc-name">Govardhan Yasani</h3>
+                                            <div class="hmc-status">
+                                                <span class="hmc-dot"></span>
+                                                <span class="hmc-status-text">Available for work</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="#" class="hmc-btn">
+                                        <span class="hmc-btn-text">Hire Me</span>
+                                        <span class="hmc-btn-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ccff00"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <line x1="7" y1="17" x2="17" y2="7"></line>
+                                                <polyline points="9 7 17 7 17 15"></polyline>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="hmc-bottom">
+                                <svg width="20" height="20" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="11" fill="black" />
+                                    <path
+                                        d="M12 5.5l1.8 4 4.2.4-3.2 2.8.9 4.3-3.7-2.1-3.7 2.1.9-4.3-3.2-2.8 4.2-.4L12 5.5z"
+                                        fill="#ccff00" />
+                                </svg>
+                                <span class="hmc-bottom-text">Currently High on Creativity</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="who-we-are-spacer"></div>
                 </div>
@@ -317,7 +369,7 @@
             <section class="why-choose-us-section" id="wcuSection">
                 <div class="wcu-sticky-wrapper">
                     <div class="wcu-inner">
-                        <h2 class="wcu-title">[WHY CHOOSE US]</h2>
+                        <h2 class="wcu-title" id="wcuTitle">[WHY CHOOSE US]</h2>
 
                         <div class="wcu-dynamic-text-container">
                             <!-- We will replace the text dynamically. Initially empty so JS fills it with the letter spans. -->
@@ -347,6 +399,155 @@
                             <circle class="wcu-dot" data-index="4" cx="0" cy="0" r="6" fill="#000000" />
                             <circle class="wcu-dot" data-index="5" cx="0" cy="0" r="6" fill="#000000" />
                         </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section class="testimonials-section" id="testimonialsSection">
+                <div class="testimonials-inner">
+                    <h2 class="testimonials-title" id="testTitle">[TESTIMONIALS]</h2>
+                    <div class="testimonials-content">
+                        <div class="test-left">
+                            <div class="test-score">4.9</div>
+                            <div class="test-stars">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="test-right">
+                            <div class="test-stat-row">
+                                <span class="test-stat-label">PIXCROSS.COM</span>
+                                <span class="test-stat-value">45 REVIEWS</span>
+                            </div>
+                            <hr class="test-stat-divider">
+                            <div class="test-stat-row">
+                                <span class="test-stat-label">AVERAGE REVIEW RATING</span>
+                                <span class="test-stat-value">4.9</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews Bento Grid -->
+                    <div class="test-reviews-container">
+                        <!-- Column 1: Green Box -->
+                        <div class="tr-col tr-green-box">
+                            <div class="tr-green-top">
+                                <div class="tr-stat">
+                                    <h3 class="tr-stat-num">10+</h3>
+                                    <p class="tr-stat-label">BRANDS</p>
+                                </div>
+                                <div class="tr-stat">
+                                    <h3 class="tr-stat-num">99%</h3>
+                                    <p class="tr-stat-label">SATISFACTION RATE</p>
+                                </div>
+                            </div>
+                            <div class="tr-green-mid">
+                                <h4 class="tr-logo">PIXCROSS®</h4>
+                                <h2 class="tr-headline">REAL CLIENTS. REAL RESULTS. ZERO COMPLAINTS.</h2>
+                                <p class="tr-subtext">Every design delivered on time. Every client still with us.</p>
+                            </div>
+                        </div>
+
+                        <!-- Column 2: Review 1 -->
+                        <div class="tr-col tr-review">
+                            <div class="tr-review-top">
+                                <div class="tr-stars">★★★★★</div>
+                                <p class="tr-text">The new brand identity completely transformed our business model. Our
+                                    team now has a cohesive visual system to work with, instead of guessing design
+                                    choices. We quadrupled our engagement without increasing our ad spend.</p>
+                            </div>
+                            <div class="tr-review-stats">
+                                <div class="tr-r-stat">
+                                    <h4>92%</h4>
+                                    <p>BRAND RECOGNITION</p>
+                                </div>
+                                <div class="tr-r-stat">
+                                    <h4>99.8%</h4>
+                                    <p>DESIGN CONSISTENCY</p>
+                                </div>
+                            </div>
+                            <div class="tr-review-author">
+                                <img src="./assets/profile.jpeg" alt="Jennifer Wu">
+                                <div class="tr-author-info">
+                                    <h5>JENNIFER WU</h5>
+                                    <p>DIRECTOR OF MARKETING</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 3: Review 2 -->
+                        <div class="tr-col tr-review">
+                            <div class="tr-review-top">
+                                <div class="tr-stars">★★★★★</div>
+                                <p class="tr-text">Our marketing team was drowning in inconsistent templates. Now they
+                                    spend their time on campaign strategy instead of fixing mismatched fonts and colors.
+                                    The brand ROI was immediate.</p>
+                            </div>
+                            <div class="tr-review-stats">
+                                <div class="tr-r-stat">
+                                    <h4>2X</h4>
+                                    <p>FASTER CAMPAIGN LAUNCH</p>
+                                </div>
+                                <div class="tr-r-stat">
+                                    <h4>4X</h4>
+                                    <p>MORE ENGAGEMENT</p>
+                                </div>
+                            </div>
+                            <div class="tr-review-author">
+                                <img src="./assets/profile.jpeg" alt="Rebecca Martinez">
+                                <div class="tr-author-info">
+                                    <h5>REBECCA MARTINEZ</h5>
+                                    <p>CEO</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Column 4: Review 3 -->
+                        <div class="tr-col tr-review">
+                            <div class="tr-review-top">
+                                <div class="tr-stars">★★★★★</div>
+                                <p class="tr-text">We went from dreading product launches to having visually stunning
+                                    assets ready in under a week. The design system catches inconsistencies we would
+                                    have missed manually, and our team finally has time for creative strategy instead of
+                                    pixel pushing.</p>
+                            </div>
+                            <div class="tr-review-stats">
+                                <div class="tr-r-stat">
+                                    <h4>12 DAYS</h4>
+                                    <p>FASTER TURNAROUND</p>
+                                </div>
+                                <div class="tr-r-stat">
+                                    <h4>95%</h4>
+                                    <p>LESS REVISIONS</p>
+                                </div>
+                            </div>
+                            <div class="tr-review-author">
+                                <img src="./assets/profile.jpeg" alt="Marcus Thompson">
+                                <div class="tr-author-info">
+                                    <h5>MARCUS THOMPSON</h5>
+                                    <p>CMO</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>

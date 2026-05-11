@@ -103,12 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const startProgress = 0.15;
             if (progress > startProgress) {
                 const normalizedProgress = (progress - startProgress) / (1 - startProgress);
-                // Move from left: 100% (which is 0vw translation) to far left (e.g. -200vw)
-                const translateX = -(normalizedProgress * 300);
+                // Determine translation distance based on screen size (mobile text is much wider relative to viewport)
+                const isMobileScreen = window.innerWidth <= 768;
+                const maxTranslate = isMobileScreen ? 550 : 350; // 550vw for mobile, 350vw for desktop
+                const translateX = -(normalizedProgress * maxTranslate);
 
-                heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(${translateX}vw)`;
+                heroRollingText.style.setProperty('--roll-x', `${translateX}vw`);
             } else {
-                heroRollingText.style.transform = `translateY(calc(-50% - 10px)) translateX(0vw)`;
+                heroRollingText.style.setProperty('--roll-x', `0vw`);
             }
         }
     });
@@ -281,14 +283,16 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.observe(el);
     });
 
-    // Selected Work Title Fill Animation (One-Way)
-    const swTitle = document.getElementById('swTitle');
-    if (swTitle) {
-        const text = swTitle.innerText;
-        swTitle.innerHTML = '';
-        swTitle.style.background = 'none';
-        swTitle.style.webkitTextFillColor = 'initial';
-        swTitle.style.color = '#d0d0d0'; // initial fallback
+    // One-Way Title Fill Animation Function
+    function applyOneTimeScrollFill(elementId) {
+        const titleElement = document.getElementById(elementId);
+        if (!titleElement) return;
+
+        const text = titleElement.innerText;
+        titleElement.innerHTML = '';
+        titleElement.style.background = 'none';
+        titleElement.style.webkitTextFillColor = 'initial';
+        titleElement.style.color = '#d0d0d0'; // initial fallback
 
         const words = text.split(' ');
         const letters = [];
@@ -306,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 wordSpan.appendChild(letterSpan);
                 letters.push(letterSpan);
             }
-            swTitle.appendChild(wordSpan);
+            titleElement.appendChild(wordSpan);
         });
 
         const totalLetters = letters.length;
@@ -315,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let highestProgress = 0; // Track the maximum progress reached
 
         window.addEventListener('scroll', () => {
-            const rect = swTitle.getBoundingClientRect();
+            const rect = titleElement.getBoundingClientRect();
             const windowHeight = window.innerHeight;
 
             const start = windowHeight;
@@ -346,6 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    applyOneTimeScrollFill('whoWeAreTitle');
+    applyOneTimeScrollFill('swTitle');
+    applyOneTimeScrollFill('wcuTitle');
+    applyOneTimeScrollFill('testTitle');
 
     // Selected Work Carousel
     const swSlides = document.querySelectorAll('.sw-slide');
@@ -553,5 +562,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             }
         });
+    }
+
+    // Real-time clock for Hire Me card
+    const timeTextElement = document.querySelector('#realTimeClock .time-text');
+    if (timeTextElement) {
+        function updateTime() {
+            const now = new Date();
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; // the hour '0' should be '12'
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            const strTime = hours + ':' + minutes + ampm;
+            timeTextElement.textContent = strTime;
+        }
+        updateTime();
+        setInterval(updateTime, 1000); // Update every second
     }
 });

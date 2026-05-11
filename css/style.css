@@ -341,10 +341,13 @@ a {
 
 /* Rolling Text */
 .hero-rolling-text {
+    --roll-x: 0vw;
+    --roll-y-offset: -20px;
+    /* Adjust this value to move the text up or down */
     position: absolute;
     top: 50%;
     left: 100%;
-    transform: translateY(calc(-50% - 10px));
+    transform: translateY(calc(-50% + var(--roll-y-offset))) translateX(var(--roll-x));
     font-family: var(--font-corporate);
     font-size: clamp(5rem, 8vw, 8rem);
     font-weight: 800;
@@ -423,6 +426,11 @@ a {
 
 /* Medium & Small Screens (Tablets & Mobile) */
 @media screen and (max-width: 768px) {
+    .hero-section {
+        height: 350vh;
+        /* Increased scroll room for mobile */
+    }
+
     .sticky-header {
         padding: 20px 20px;
     }
@@ -552,7 +560,7 @@ a {
     width: 100%;
     background-color: #f4f4f0;
     /* Light background to match the style */
-    padding: 15vh 0 10vh 0;
+    padding: 7vh 0 10vh 0;
     /* Padding for top and bottom */
 }
 
@@ -568,13 +576,15 @@ a {
 }
 
 .who-we-are-label {
+    grid-column: 1 / 5;
+    text-align: center;
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
     font-size: clamp(0.8rem, 1vw, 1rem);
     color: #ccff00;
     text-transform: uppercase;
     letter-spacing: 0px;
-    margin-bottom: 10vh;
+    margin-bottom: 5vh;
     position: relative;
     z-index: 2;
 }
@@ -605,9 +615,15 @@ a {
     object-fit: cover;
 }
 
-.who-we-are-description {
+.who-we-are-content-right {
     grid-column: 3 / 5;
     margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.who-we-are-description {
     position: relative;
     /* Positioning context for quote */
 }
@@ -634,7 +650,7 @@ a {
     color: #888;
     line-height: 1.4;
     letter-spacing: -0.02em;
-    margin: 0;
+    margin-bottom: 1rem;
 }
 
 .who-we-are-description strong {
@@ -645,6 +661,165 @@ a {
 .who-we-are-spacer {
     height: 150px;
     grid-column: 1 / 5;
+}
+
+/* Hire Me Card */
+.hire-me-card {
+    background: transparent;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% + 1vw + clamp(1rem, 2.5vw, 3rem));
+    margin-left: calc(-1vw - clamp(1rem, 2.5vw, 3rem));
+}
+
+.hmc-top {
+    background-color: #222222;
+    padding: 1.5rem 2.5rem;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hmc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #a0a0a0;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hmc-time {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.hmc-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hmc-profile {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.hmc-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #444;
+}
+
+.hmc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.hmc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.hmc-name {
+    color: #ccff00;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.hmc-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hmc-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.hmc-status-text {
+    color: #d0d0d0;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hmc-btn {
+    display: flex;
+    align-items: center;
+    background-color: #ccff00;
+    border-radius: 50px;
+    padding: 0.4rem 0.4rem 0.4rem 2rem;
+    text-decoration: none;
+    color: #000;
+    font-weight: 800;
+    font-size: 1rem;
+    gap: 1.5rem;
+    transition: transform 0.2s ease;
+}
+
+.hmc-btn:hover {
+    transform: scale(1.05);
+}
+
+.hmc-btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #1a1a1a;
+    border-radius: 50%;
+}
+
+.hmc-bottom {
+    background-color: #ccff00;
+    border-radius: 0 0 30px 30px;
+    padding: 1.5rem 2rem 0.6rem 2rem;
+    margin-top: -20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    color: #000;
+    position: relative;
+    z-index: 1;
+}
+
+.hmc-bottom-text {
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0em;
 }
 
 /* ==========================================================================
@@ -1060,7 +1235,7 @@ a {
    Selected Work Section
    ========================================================================== */
 .selected-work-section {
-    padding: 10vh 0;
+    padding: 13vh 0;
     text-align: center;
     background-color: #f4f4f0;
     overflow: hidden;
@@ -1284,6 +1459,248 @@ a {
     transition: fill 0.3s ease;
 }
 
+/* ==========================================================================
+   Testimonials Section
+   ========================================================================== */
+.testimonials-section {
+    position: relative;
+    width: 100%;
+    background-color: #f4f4f0;
+    padding: 10vh 0;
+}
+
+.testimonials-inner {
+    margin-left: 2.5vw;
+    width: 95vw;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+}
+
+.testimonials-title {
+    grid-column: 1 / 5;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    color: #ccff00;
+    text-transform: uppercase;
+    margin-bottom: 10vh;
+}
+
+.testimonials-content {
+    display: contents;
+}
+
+.test-left {
+    grid-column: 1 / 2;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    align-items: stretch;
+}
+
+.test-score {
+    font-family: 'Anton', sans-serif;
+    font-size: 85cqi;
+    /* Scales perfectly to column width */
+    font-weight: normal;
+    color: #0b0b0b;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.test-stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    color: #111;
+}
+
+.test-right {
+    grid-column: 3 / 5;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.test-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.test-stat-label {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #111;
+    text-transform: uppercase;
+}
+
+.test-stat-value {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.test-stat-divider {
+    border: none;
+    border-bottom: 1px dotted #ccc;
+    width: 100%;
+    margin: 2rem 0;
+}
+
+/* Reviews Bento Grid */
+.test-reviews-container {
+    grid-column: 1 / 5;
+    margin-top: 4em;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.tr-col {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    position: relative;
+    height: 100%;
+}
+
+.tr-green-box {
+    grid-column: 1 / 2;
+    background-color: #ccff00;
+    justify-content: space-between;
+}
+
+.tr-green-top {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.tr-stat h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+    color: #000;
+}
+
+.tr-stat p {
+    font-size: 0.55rem;
+    font-weight: 800;
+    color: #333;
+}
+
+.tr-green-mid {
+    margin-top: 6rem;
+}
+
+.tr-logo {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    font-weight: normal;
+    margin-bottom: 1.5rem;
+    color: #000;
+}
+
+.tr-headline {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    color: #000;
+}
+
+.tr-subtext {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.tr-review {
+    background-color: #1e1e1e;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    justify-content: space-between;
+}
+
+.tr-review-top {
+    flex-grow: 1;
+    margin-bottom: 3rem;
+}
+
+.tr-stars {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.2em;
+    color: #ccff00;
+}
+
+.tr-text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #eaeaea;
+}
+
+.tr-review-stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.tr-r-stat h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    color: #ffffff;
+}
+
+.tr-r-stat p {
+    font-size: 0.55rem;
+    font-weight: 800;
+    color: #999999;
+}
+
+.tr-review-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 1.5rem;
+}
+
+.tr-review-author img {
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.tr-author-info h5 {
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin-bottom: 0.2rem;
+}
+
+.tr-author-info p {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #999999;
+}
+
 /* Responsive adjustments */
 @media (max-width: 1024px) {
     .selected-work-section {
@@ -1297,9 +1714,166 @@ a {
     .sw-btn-container {
         margin-top: 8vh;
     }
+
+    .testimonials-content {
+        display: contents;
+    }
+
+    .test-left {
+        grid-column: 1 / 3;
+        align-items: flex-start;
+    }
+
+    .test-score {
+        text-align: left;
+    }
+
+    .test-stars {
+        justify-content: flex-start;
+    }
+
+    .test-right {
+        grid-column: 1 / 5;
+        margin-top: 2rem;
+    }
+
+    .tr-col {
+        padding: 1.5rem;
+    }
+
+    .tr-green-mid {
+        margin-top: 2rem;
+    }
+
+    .tr-stat h3 {
+        font-size: 2.5rem;
+    }
+
+    .tr-logo {
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+
+    .tr-headline {
+        font-size: 1.1rem;
+    }
+
+    .tr-text {
+        font-size: 0.9rem;
+    }
+
+    .tr-r-stat h4 {
+        font-size: 1.1rem;
+    }
+
+    .tr-review-top {
+        margin-bottom: 1.5rem;
+    }
+
+    .tr-review-stats {
+        padding-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .tr-review-author {
+        padding-top: 1rem;
+    }
+
+    .test-reviews-container {
+        row-gap: 0;
+        /* Let borders handle visual separation */
+    }
+
+    .tr-col.tr-green-box {
+        grid-column: 1 / 3;
+    }
+
+    .tr-col:nth-child(2) {
+        grid-column: 3 / 5;
+    }
+
+    .tr-col:nth-child(3) {
+        grid-column: 1 / 3;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .tr-col:nth-child(4) {
+        grid-column: 3 / 5;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
 }
 
 @media (max-width: 768px) {
+    .tr-col {
+        padding: 1rem;
+    }
+
+    .tr-green-mid {
+        margin-top: 1.5rem;
+    }
+
+    .tr-stat h3 {
+        font-size: 2rem;
+    }
+
+    .tr-stat p {
+        font-size: 0.5rem;
+    }
+
+    .tr-logo {
+        margin-bottom: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .tr-headline {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .tr-subtext {
+        font-size: 0.7rem;
+    }
+
+    .tr-text {
+        font-size: 0.8rem;
+    }
+
+    .tr-r-stat h4 {
+        font-size: 1rem;
+    }
+
+    .tr-r-stat p {
+        font-size: 0.5rem;
+    }
+
+    .tr-review-top {
+        margin-bottom: 1rem;
+    }
+
+    .tr-review-stats {
+        padding-top: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .tr-review-author {
+        padding-top: 0.8rem;
+    }
+
+    .tr-review-author img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .tr-author-info h5 {
+        font-size: 0.7rem;
+    }
+
+    .tr-author-info p {
+        font-size: 0.5rem;
+    }
+
     .selected-work-section {
         padding: 6vh 0;
     }
