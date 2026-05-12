@@ -2615,7 +2615,7 @@ a {
 
 .ascii-art-container {
     font-family: monospace;
-    font-size: clamp(3px, 1.2vw, 20px);
+    font-size: clamp(3px, 1vw, 20px);
     line-height: 1;
     color: #1e1e1e;
     white-space: pre;
