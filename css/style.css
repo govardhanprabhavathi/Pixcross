@@ -3238,6 +3238,7 @@ a {
     background-color: #ccff00;
     transform: translateY(100%);
     will-change: transform;
+    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 /* Responsive */
