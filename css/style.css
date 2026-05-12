@@ -330,6 +330,12 @@ a {
     transition: width 0.1s ease-out;
 }
 
+@media (max-width: 768px) {
+    .hero-logo {
+        width: 50vw;
+    }
+}
+
 .hero-negative-text {
     position: absolute;
     top: 50%;
@@ -717,7 +723,7 @@ a {
 .hmc-profile {
     display: flex;
     align-items: center;
-    gap: 1.2rem;
+    gap: 0.8rem;
 }
 
 .hmc-avatar {
@@ -1399,6 +1405,69 @@ a {
     overflow: hidden;
 }
 
+/* ==========================================================================
+   Homepage Wipe Preloader
+   ========================================================================== */
+.hp-preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 20000;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hp-preloader-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f0;
+    z-index: 19999;
+}
+
+.hp-preloader-text {
+    position: absolute;
+    font-family: var(--font-corporate);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: #0b0b0b;
+    z-index: 20001;
+    opacity: 0;
+    text-transform: uppercase;
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hp-preloader-text.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hp-wipe-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    z-index: 20000;
+}
+
+.hp-wipe-panel {
+    flex: 1;
+    height: 100%;
+    background-color: #ccff00;
+    transform: translateY(100%);
+    will-change: transform;
+}
+
 .wcu-inner {
     width: 90%;
     max-width: 1200px;
@@ -1422,7 +1491,7 @@ a {
 }
 
 .wcu-dynamic-text-container {
-    height: clamp(60px, 10vh, 120px);
+    height: clamp(10px, 1vh, 12px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1431,7 +1500,7 @@ a {
 .wcu-dynamic-text {
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
-    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    font-size: clamp(1rem, 1vw, 1rem);
     color: #d0d0d0;
     /* Initial color before fill */
     text-transform: uppercase;
@@ -3013,8 +3082,8 @@ a {
 
 .fs-menu-card-wrapper {
     display: flex;
-    height: 65vh;
-    border: 1px solid rgba(0, 0, 0, 0.1);
+    height: calc(90vh);
+    border: 0px solid rgba(0, 0, 0, 0.1);
     background-color: #0b0b0b;
 }
 

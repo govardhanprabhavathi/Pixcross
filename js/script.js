@@ -2,56 +2,62 @@ document.addEventListener('DOMContentLoaded', () => {
     // Prevent scrolling during preloader
     // document.body.style.overflow = 'hidden'; // Disabled
 
-    // Pixel Wipe Preloader Animation
-    const pixelPreloader = document.getElementById('pixel-preloader');
-    const pixelGrid = document.getElementById('pixel-grid');
-    if (false && pixelPreloader && pixelGrid) { // Disabled
-        const blockSize = 20; // Reduced size to significantly increase the number of pixels
-        const cols = Math.ceil(window.innerWidth / blockSize);
-        const rows = Math.ceil(window.innerHesight / blockSize);
+    // Homepage Preloader Animation
+    const hpPreloader = document.getElementById('hpPreloader');
+    const hpPreloaderBg = document.getElementById('hpPreloaderBg');
+    const hpWipePanels = hpPreloader ? hpPreloader.querySelectorAll('.hp-wipe-panel') : [];
+    const hpPreloaderText = document.getElementById('hpPreloaderText');
 
-        // Generate 2D grid of blocks
-        for (let r = 0; r < rows; r++) {
-            for (let c = 0; c < cols; c++) {
-                const block = document.createElement('div');
-                block.classList.add('pixel-block');
+    if (hpPreloader && hpWipePanels.length > 0) {
+        document.body.style.overflow = 'hidden';
+        
+        // Ensure panels start at bottom
+        hpWipePanels.forEach(panel => {
+            panel.style.transition = 'none';
+            panel.style.transform = 'translateY(100%)';
+        });
 
-                // Calculate size based on exact viewport percentages to perfectly fill the screen
-                block.style.width = `${100 / cols}vw`;
-                block.style.height = `${100 / rows}vh`;
+        // Trigger reflow
+        void hpWipePanels[0].offsetWidth;
 
-                // Delay calculation: Bottom rows disappear first, plus randomness for jagged edges
-                const rowFromBottom = (rows - 1) - r;
-                const baseDelay = rowFromBottom * 0.02; // 20ms stagger per row (reduced because there are more rows)
-                const randomDelay = Math.random() * 0.2; // Up to 200ms randomness
-
-                block.style.transitionDelay = `${baseDelay + randomDelay}s`;
-                block.style.animationDelay = `${baseDelay + randomDelay}s`;
-                pixelGrid.appendChild(block);
-            }
-        }
-
-        // Animation Sequence
-        // 1. Wait 2.5s for text to fully pan up and blur in
         setTimeout(() => {
-            // 2. Fade out the text
-            pixelPreloader.classList.add('text-fade-out');
+            // 1. Slide panels up to cover (0%)
+            hpWipePanels.forEach((panel, index) => {
+                panel.style.transition = `transform 0.6s cubic-bezier(0.85, 0, 0.15, 1) ${index * 0.1}s`;
+                panel.style.transform = 'translateY(0%)';
+            });
 
-            // 3. Wait 0.4s for text to fade, then trigger the 2D wipe
+            // 2. When covered, hide white BG and show text
             setTimeout(() => {
-                pixelPreloader.classList.add('wipe-active');
+                if (hpPreloaderBg) hpPreloaderBg.style.display = 'none'; // Hide white background so we see website when green leaves
+                
+                if (hpPreloaderText) {
+                    hpPreloaderText.classList.add('is-visible');
+                }
 
-                // 4. Calculate exactly when the very last pixel will finish animating, then hide preloader
-                const maxTime = (rows * 0.02 + 0.2 + 0.05) * 1000 + 100;
+                // 3. Wait a moment, hide text
                 setTimeout(() => {
-                    pixelPreloader.style.display = 'none';
-                    // Re-enable scrolling
-                    document.body.style.overflow = 'auto';
-                }, maxTime);
+                    if (hpPreloaderText) {
+                        hpPreloaderText.classList.remove('is-visible');
+                    }
 
-            }, 400);
+                    // 4. Slide panels up to reveal (-100%)
+                    setTimeout(() => {
+                        hpWipePanels.forEach((panel, index) => {
+                            panel.style.transform = 'translateY(-100%)';
+                        });
 
-        }, 2500);
+                        // 5. Cleanup
+                        setTimeout(() => {
+                            hpPreloader.style.display = 'none';
+                            document.body.style.overflow = '';
+                            // Dispatch scroll event to fix any sticky states
+                            window.dispatchEvent(new Event('scroll'));
+                        }, 900);
+                    }, 300); // Wait for text fade out
+                }, 1000); // Text visible duration
+            }, 900); // Time to cover screen
+        }, 500); // Initial delay to show the solid white screen before green wipes up
     }
 
     // Menu Interaction with Staggered Wipe & Glitch
@@ -909,4 +915,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 1000);
         }
     });
+
+    // Trigger initial scroll to set correct scales
+    window.dispatchEvent(new Event('scroll'));
 });
