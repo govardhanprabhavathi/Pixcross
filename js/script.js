@@ -54,14 +54,117 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2500);
     }
 
-    // Menu button interaction
+    // Menu Interaction with Staggered Wipe & Glitch
     const menuBtn = document.querySelector('.menu-btn');
+    const fsMenu = document.getElementById('fsMenu');
+    const fsMenuContent = document.getElementById('fsMenuContent');
+    const fsMenuClose = document.getElementById('fsMenuClose');
+    const wipeContainer = document.getElementById('menuWipeContainer');
+    let wipePanels = wipeContainer ? wipeContainer.querySelectorAll('.menu-wipe-panel') : [];
+    
+    let isMenuAnimating = false;
+
+    // Helper: Staggered Wipe Up Animation
+    const playWipeAnimation = (callbackAtCover, callbackAtEnd) => {
+        if (!wipePanels.length || isMenuAnimating) return;
+        isMenuAnimating = true;
+
+        // Reset panels to bottom
+        wipePanels.forEach(panel => {
+            panel.style.transition = 'none';
+            panel.style.transform = 'translateY(100%)';
+        });
+        
+        // Force reflow
+        void wipePanels[0].offsetWidth;
+
+        // Animate up to cover
+        wipePanels.forEach((panel, index) => {
+            panel.style.transition = `transform 0.6s cubic-bezier(0.85, 0, 0.15, 1) ${index * 0.1}s`;
+            panel.style.transform = 'translateY(0%)';
+        });
+
+        // When fully covered (0.6s + 0.3s max delay = 0.9s)
+        setTimeout(() => {
+            if(callbackAtCover) callbackAtCover();
+
+            // Animate up to reveal
+            wipePanels.forEach((panel, index) => {
+                panel.style.transform = 'translateY(-100%)';
+            });
+
+            // When fully revealed
+            setTimeout(() => {
+                isMenuAnimating = false;
+                if(callbackAtEnd) callbackAtEnd();
+            }, 900);
+        }, 900);
+    };
+
+    const scrambleText = (element, newText, duration = 300) => {
+        if (!element) return;
+        const chars = '!<>-_\\/[]{}—=+*^?#________';
+        const oldText = element.innerText;
+        const length = Math.max(oldText.length, newText.length);
+        let frame = 0;
+        const totalFrames = Math.floor(duration / 16);
+        
+        const update = () => {
+            let output = '';
+            for (let i = 0; i < length; i++) {
+                if (frame > totalFrames * (i / length) * 0.5) {
+                    if (i < newText.length) {
+                        output += newText[i];
+                    }
+                } else {
+                    output += chars[Math.floor(Math.random() * chars.length)];
+                }
+            }
+            element.innerText = output;
+            
+            if (frame < totalFrames) {
+                frame++;
+                requestAnimationFrame(update);
+            } else {
+                element.innerText = newText;
+            }
+        };
+        
+        update();
+    };
 
     menuBtn.addEventListener('click', () => {
-        // Toggle menu logic will go here
-        console.log('Menu clicked');
-        // Add a small animation to the icon
-        menuBtn.classList.toggle('active');
+        if (isMenuAnimating) return;
+        
+        const isOpening = !fsMenu.classList.contains('is-active');
+        const menuBtnText = menuBtn.querySelector('.menu-text');
+
+        if (isOpening) {
+            menuBtn.classList.add('active');
+            playWipeAnimation(
+                () => {
+                    fsMenu.classList.add('is-active');
+                    if (menuBtnText) scrambleText(menuBtnText, 'CLOSE');
+                },
+                () => {}
+            );
+        } else {
+            menuBtn.classList.remove('active');
+            
+            // Trigger Glitch on content before wiping
+            fsMenuContent.classList.add('glitch-effect');
+            if (menuBtnText) scrambleText(menuBtnText, 'MENU');
+            
+            setTimeout(() => {
+                playWipeAnimation(
+                    () => {
+                        fsMenu.classList.remove('is-active');
+                        fsMenuContent.classList.remove('glitch-effect');
+                    },
+                    () => {}
+                );
+            }, 300);
+        }
     });
 
     // Handle scroll events for logo scaling and text fade
