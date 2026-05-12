@@ -4,6 +4,7 @@
 :root {
     /* Colors */
     --color-bg-dark: #0a0a0a;
+    --color-bg-light: #f4f4f0;
     --color-text-light: #ffffff;
     --color-glass-bg: rgba(10, 10, 10, 0.4);
     --color-glass-border: rgba(255, 255, 255, 0.1);
@@ -804,6 +805,7 @@ a {
     height: 40px;
     background-color: #1a1a1a;
     border-radius: 50%;
+    padding-top: 0.2rem;
 }
 
 .hmc-btn-icon svg {
@@ -829,9 +831,10 @@ a {
 }
 
 .hmc-bottom-text {
-    font-weight: 800;
-    font-size: 1rem;
+    font-weight: 600;
+    font-size: 0.6rem;
     letter-spacing: -0em;
+    padding-top: 0.2rem;
 }
 
 /* ==========================================================================
@@ -883,7 +886,7 @@ a {
     display: flex;
     gap: 0.8rem;
     width: 85%;
-    margin: 10vh auto 0 auto;
+    margin: 3vh auto 0 auto;
     /* Centered, gap between text and layout */
     padding-bottom: 7vh;
 }
@@ -2272,7 +2275,7 @@ a {
 
 .f-input-wrapper {
     background-color: #ffffff;
-    height: 4.5rem;
+    height: 3rem;
     display: flex;
     align-items: center;
 }
@@ -2300,7 +2303,7 @@ a {
 }
 
 .f-btn-wrapper {
-    height: 4.5rem;
+    height: 3rem;
     /* Match input height perfectly */
 }
 
@@ -2881,4 +2884,56 @@ a {
     100% {
         transform: translateX(-50%);
     }
+}
+
+.wcu-dynamic-text {
+    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+
+.wcu-dynamic-text {
+    align-items: center;
+}
+
+.sf-col-left,
+.sf-col-center,
+.sf-col-right {
+    flex: 1;
+}
+
+/* ==========================================================================
+   Page Transitions
+   ========================================================================== */
+.page-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.transition-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateY(100%);
+    will-change: transform;
+    transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+    background-color: #ccff00;
+}
+
+.page-transition-overlay.is-covering .transition-panel {
+    transform: translateY(0%);
+}
+
+.page-transition-overlay.is-revealing .transition-panel {
+    transform: translateY(-100%);
 }

@@ -453,10 +453,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const words = text.split(' ');
             letterSpans = [];
 
-            words.forEach(word => {
+            words.forEach((word, index) => {
                 const wordSpan = document.createElement('span');
                 wordSpan.style.display = 'inline-block';
-                wordSpan.style.marginRight = '0.3em';
+                if (index < words.length - 1) {
+                    wordSpan.style.marginRight = '0.3em';
+                }
 
                 for (let i = 0; i < word.length; i++) {
                     const letterSpan = document.createElement('span');
@@ -723,3 +725,85 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+/* ==========================================================================
+   Global Page Transitions
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    let overlay = document.getElementById('pageTransition');
+    let p1 = overlay ? overlay.querySelector('.transition-panel') : null;
+
+    if (!overlay) {
+        // Fallback in case HTML isn't present
+        overlay = document.createElement('div');
+        overlay.className = 'page-transition-overlay';
+        overlay.id = 'pageTransition';
+        
+        p1 = document.createElement('div');
+        p1.className = 'transition-panel';
+        
+        p1.style.transition = 'none';
+        overlay.appendChild(p1);
+        document.body.appendChild(overlay);
+        overlay.classList.add('is-covering');
+    }
+
+    // Double requestAnimationFrame ensures the browser paints the 'is-covering' state 
+    // before we apply the transition to 'is-revealing', eliminating glitches.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            // Restore CSS transition
+            if (p1) p1.style.transition = '';
+            
+            // Trigger the reveal (wipe up)
+            overlay.classList.remove('is-covering');
+            overlay.classList.add('is-revealing');
+            
+            setTimeout(() => {
+                overlay.classList.remove('is-revealing');
+                // Reset background color in case BFCache restores this page
+                document.documentElement.style.backgroundColor = '';
+                document.body.style.backgroundColor = '';
+            }, 1000); 
+        });
+    });
+
+    // Intercept internal links
+    const links = document.querySelectorAll('a');
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            
+            if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+                return;
+            }
+
+            if (link.getAttribute('target') === '_blank') {
+                return;
+            }
+
+            e.preventDefault();
+            
+            overlay.classList.remove('is-revealing');
+            overlay.classList.add('is-covering');
+            
+            setTimeout(() => {
+                // Change the entire document background to neon green exactly when navigating
+                // This completely eliminates the white/black browser navigation flash!
+                document.documentElement.style.backgroundColor = '#ccff00';
+                document.body.style.backgroundColor = '#ccff00';
+                window.location.href = href;
+            }, 800);
+        });
+    });
+
+    // Handle BFCache (Back/Forward Cache)
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+            overlay.classList.remove('is-covering');
+            overlay.classList.add('is-revealing');
+            setTimeout(() => {
+                overlay.classList.remove('is-revealing');
+            }, 1000);
+        }
+    });
+});
