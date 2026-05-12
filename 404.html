@@ -58,33 +58,10 @@
 
     <!-- Main Content -->
     <main>
-        <!-- 404 Section -->
-        <section class="page-404-section"
-            style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background-color: #f4f4f0;">
-            <div style="text-align: center; z-index: 2;">
-                <h1
-                    style="font-family: 'Anton', sans-serif; font-size: clamp(8rem, 20vw, 20rem); color: #0b0b0b; margin: 0; line-height: 0.8; letter-spacing: -2px;">
-                    404</h1>
-                <p
-                    style="font-family: var(--font-corporate); font-size: clamp(1rem, 2vw, 1.5rem); color: #666; font-weight: 700; text-transform: uppercase; margin: 2rem 0 3rem 0; letter-spacing: 2px;">
-                    LOST IN SPACE.</p>
-
-                <a href="./index.html" class="f-submit-btn"
-                    style="text-decoration: none; width: fit-content; margin: 0 auto; padding: 0 3rem;">
-                    <span class="f-btn-text">RETURN TO BASE</span>
-                    <span class="f-btn-icon">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="3"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </span>
-                </a>
-            </div>
+        <!-- ASCII 404 Section -->
+        <section class="ascii-404-container">
+            <div id="asciiBg" class="ascii-bg"></div>
         </section>
-        <!-- Footer Section -->
-
-
-        <!-- Huge Glitch Text Section -->
 
 
         <!-- Sub Footer Section -->
@@ -190,6 +167,50 @@
         <div class="menu-wipe-panel"></div>
     </div>
 
+    <!-- ASCII Glitch Effect Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const asciiBg = document.getElementById('asciiBg');
+            if (!asciiBg) return;
+
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*()_+{}[]|;:,.<>?/~';
+            
+            function generateRandomString(length) {
+                let result = '';
+                for (let i = 0; i < length; i++) {
+                    result += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return result;
+            }
+
+            let cols, rows, totalChars;
+
+            function calculateDimensions() {
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                // Assuming font size around 24px, chars are roughly 14px wide and 24px high
+                // We multiply by 1.5 to guarantee it overflows the bottom and fills completely
+                cols = Math.floor(w / 14);
+                rows = Math.floor(h / 24) * 1.5;
+                totalChars = Math.floor(cols * rows);
+            }
+
+            function updateASCII() {
+                if (!totalChars) return;
+                asciiBg.innerText = generateRandomString(totalChars);
+            }
+
+            calculateDimensions();
+            updateASCII();
+            
+            // Glitch very fast
+            setInterval(updateASCII, 80);
+            
+            window.addEventListener('resize', () => {
+                calculateDimensions();
+            });
+        });
+    </script>
 </body>
 
 </html>

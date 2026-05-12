@@ -1466,6 +1466,7 @@ a {
     background-color: #ccff00;
     transform: translateY(100%);
     will-change: transform;
+    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 .wcu-inner {
@@ -3008,7 +3009,7 @@ a {
     transform: translateY(100%);
     will-change: transform;
     transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
-    background-color: #ffffff;
+    background-color: #ccff00;
 }
 
 .page-transition-overlay.is-instantly-covered .transition-panel {
@@ -3361,6 +3362,7 @@ a {
     background-color: #ccff00;
     transform: translateY(100%);
     will-change: transform;
+    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 /* Responsive */
@@ -3385,4 +3387,262 @@ a {
     .fs-menu-link {
         font-size: clamp(3rem, 12vw, 5rem);
     }
+}
+
+/* ==========================================================================
+   Work Endless Gallery
+   ========================================================================== */
+.work-gallery-viewport {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #ffffff;
+    z-index: 1;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.work-gallery-viewport:active {
+    cursor: grabbing;
+}
+
+.gallery-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-corporate);
+    font-size: clamp(1rem, 3vw, 3rem);
+    font-weight: 900;
+    color: #ccff00;
+    z-index: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+}
+
+.work-gallery-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    will-change: transform;
+    z-index: 10;
+}
+
+.gallery-block {
+    position: relative;
+    /* Extra width and height to prevent vertical overlap of tall images */
+    width: 200vw;
+    height: 250vh;
+}
+
+/* Mobile specific: make it much wider so images are larger relative to screen */
+@media (max-width: 768px) {
+    .gallery-block {
+        width: 350vw;
+        height: 350vh;
+    }
+}
+
+.g-item {
+    position: absolute;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), filter 0.4s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.g-item:hover {
+    transform: scale(1.05) !important;
+    z-index: 100;
+}
+
+.g-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* Don't crop */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+    /* Removed border-radius */
+}
+
+
+/* Re-generating safe, non-overlapping staggered positions */
+.g-item.i1 {
+    top: 2%;
+    left: 2%;
+    width: 12%;
+}
+
+.g-item.i2 {
+    top: 6%;
+    left: 22%;
+    width: 14%;
+}
+
+.g-item.i3 {
+    top: 1%;
+    left: 42%;
+    width: 13%;
+}
+
+.g-item.i4 {
+    top: 8%;
+    left: 61%;
+    width: 15%;
+}
+
+.g-item.i5 {
+    top: 3%;
+    left: 83%;
+    width: 12%;
+}
+
+.g-item.i6 {
+    top: 28%;
+    left: 4%;
+    width: 14%;
+}
+
+.g-item.i7 {
+    top: 26%;
+    left: 25%;
+    width: 12%;
+}
+
+.g-item.i8 {
+    top: 30%;
+    left: 44%;
+    width: 14%;
+}
+
+.g-item.i9 {
+    top: 27%;
+    left: 64%;
+    width: 13%;
+}
+
+.g-item.i10 {
+    top: 29%;
+    left: 81%;
+    width: 15%;
+}
+
+.g-item.i11 {
+    top: 52%;
+    left: 1%;
+    width: 13%;
+}
+
+.g-item.i12 {
+    top: 56%;
+    left: 21%;
+    width: 14%;
+}
+
+.g-item.i13 {
+    top: 51%;
+    left: 45%;
+    width: 15%;
+}
+
+.g-item.i14 {
+    top: 55%;
+    left: 62%;
+    width: 12%;
+}
+
+.g-item.i15 {
+    top: 52%;
+    left: 84%;
+    width: 14%;
+}
+
+.g-item.i16 {
+    top: 78%;
+    left: 3%;
+    width: 15%;
+}
+
+.g-item.i17 {
+    top: 76%;
+    left: 24%;
+    width: 13%;
+}
+
+.g-item.i18 {
+    top: 80%;
+    left: 41%;
+    width: 14%;
+}
+
+.g-item.i19 {
+    top: 77%;
+    left: 65%;
+    width: 12%;
+}
+
+.g-item.i20 {
+    top: 81%;
+    left: 82%;
+    width: 14%;
+}
+
+/* ==========================================================================
+   404 ASCII GLITCH
+   ========================================================================== */
+.ascii-404-container {
+    position: relative;
+    width: 100vw;
+    /* Height above sub-footer: usually ~100vh minus sub footer height */
+    min-height: calc(100vh - 150px);
+    background-color: #f4f4f0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ascii-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-family: monospace;
+    font-size: clamp(16px, 1.2vw, 24px);
+    line-height: 1.1;
+    color: rgba(11, 11, 11, 0.4);
+    white-space: pre-wrap;
+    word-break: break-all;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+.ascii-404-text {
+    position: relative;
+    z-index: 2;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(8rem, 25vw, 25rem);
+    color: #ccff00;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -2px;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.1), 2px 2px 0px #0b0b0b;
+    pointer-events: none;
+}
+.neon-ascii {
+    color: #ccff00;
+    text-shadow: 0 0 10px rgba(204, 255, 0, 0.8), 0 0 20px rgba(204, 255, 0, 0.4);
+    font-weight: 900;
 }
