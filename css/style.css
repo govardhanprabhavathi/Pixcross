@@ -57,132 +57,7 @@ a {
 /* ==========================================================================
    Preloader
    ========================================================================== */
-.pixel-preloader {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    /* Better mobile viewport sizing */
-    z-index: 9999;
-    display: flex;
-    pointer-events: none;
-    /* Allows interactions underneath once the wipe completes */
-}
 
-.pixel-grid {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    /* Match preloader height */
-    display: flex;
-    flex-wrap: wrap;
-    z-index: 10;
-}
-
-.pixel-block {
-    background-color: #ffffff;
-    opacity: 1;
-    transition: opacity 0.05s ease;
-}
-
-.pixel-preloader.wipe-active .pixel-block {
-    opacity: 0;
-    animation: pixelFlash 0.3s ease forwards;
-}
-
-@keyframes pixelFlash {
-    0% {
-        opacity: 1;
-        background-color: #ccff00;
-    }
-
-    100% {
-        opacity: 0;
-        background-color: #ffffff;
-    }
-}
-
-.pixel-text-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 20;
-    transition: opacity 0.4s ease;
-}
-
-.pixel-preloader.text-fade-out .pixel-text-container {
-    opacity: 0;
-}
-
-.preloader-title {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 400;
-    color: #1e1e1e;
-    /* Dark text for white background */
-    letter-spacing: 2px;
-    line-height: 1;
-    margin-bottom: 5px;
-    display: flex;
-    overflow: hidden;
-    /* Hide letters below baseline */
-}
-
-.preloader-title span {
-    display: inline-block;
-    opacity: 0;
-    transform: translateY(100%);
-    animation: panUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.preloader-subtitle {
-    font-family: 'Anton', sans-serif;
-    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
-    font-weight: 400;
-    color: #1e1e1e;
-    letter-spacing: 1px;
-    line-height: 1;
-    margin-top: 5px;
-    opacity: 0;
-    filter: blur(10px);
-    animation: blurIn 1s ease forwards 1s;
-}
-
-@keyframes panUp {
-    0% {
-        opacity: 0;
-        transform: translateY(100%);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes blurIn {
-    0% {
-        opacity: 0;
-        filter: blur(10px);
-    }
-
-    100% {
-        opacity: 1;
-        filter: blur(0px);
-    }
-}
 
 /* ==========================================================================
    Sticky Header
@@ -1466,6 +1341,7 @@ a {
     background-color: #ccff00;
     transform: translateY(100%);
     will-change: transform;
+    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 .wcu-inner {
@@ -1478,6 +1354,7 @@ a {
     align-items: center;
     text-align: center;
     gap: clamp(1.5rem, 3vh, 3rem);
+    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 .wcu-title {
@@ -3479,96 +3356,115 @@ a {
     left: 2%;
     width: 12%;
 }
+
 .g-item.i2 {
     top: 6%;
     left: 22%;
     width: 14%;
 }
+
 .g-item.i3 {
     top: 1%;
     left: 42%;
     width: 13%;
 }
+
 .g-item.i4 {
     top: 8%;
     left: 61%;
     width: 15%;
 }
+
 .g-item.i5 {
     top: 3%;
     left: 83%;
     width: 12%;
 }
+
 .g-item.i6 {
     top: 28%;
     left: 4%;
     width: 14%;
 }
+
 .g-item.i7 {
     top: 26%;
     left: 25%;
     width: 12%;
 }
+
 .g-item.i8 {
     top: 30%;
     left: 44%;
     width: 14%;
 }
+
 .g-item.i9 {
     top: 27%;
     left: 64%;
     width: 13%;
 }
+
 .g-item.i10 {
     top: 29%;
     left: 81%;
     width: 15%;
 }
+
 .g-item.i11 {
     top: 52%;
     left: 1%;
     width: 13%;
 }
+
 .g-item.i12 {
     top: 56%;
     left: 21%;
     width: 14%;
 }
+
 .g-item.i13 {
     top: 51%;
     left: 45%;
     width: 15%;
 }
+
 .g-item.i14 {
     top: 55%;
     left: 62%;
     width: 12%;
 }
+
 .g-item.i15 {
     top: 52%;
     left: 84%;
     width: 14%;
 }
+
 .g-item.i16 {
     top: 78%;
     left: 3%;
     width: 15%;
 }
+
 .g-item.i17 {
     top: 76%;
     left: 24%;
     width: 13%;
 }
+
 .g-item.i18 {
     top: 80%;
     left: 41%;
     width: 14%;
 }
+
 .g-item.i19 {
     top: 77%;
     left: 65%;
     width: 12%;
 }
+
 .g-item.i20 {
     top: 81%;
     left: 82%;
