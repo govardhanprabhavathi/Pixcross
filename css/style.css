@@ -1353,7 +1353,7 @@ a {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: clamp(1.5rem, 3vh, 3rem);
+    gap: clamp(3rem, 3vh, 3rem);
     box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
@@ -1377,7 +1377,7 @@ a {
 .wcu-dynamic-text {
     font-family: 'Montserrat', sans-serif;
     font-weight: 900;
-    font-size: clamp(1rem, 1vw, 1rem);
+    font-size: clamp(2rem, 3vw, 3rem);
     color: #d0d0d0;
     /* Initial color before fill */
     text-transform: uppercase;
