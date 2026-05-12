@@ -896,10 +896,10 @@ document.addEventListener('DOMContentLoaded', () => {
             overlay.classList.add('is-covering');
             
             setTimeout(() => {
-                // Change the entire document background to neon green exactly when navigating
+                // Change the entire document background to white exactly when navigating
                 // This completely eliminates the white/black browser navigation flash!
-                document.documentElement.style.backgroundColor = '#ccff00';
-                document.body.style.backgroundColor = '#ccff00';
+                document.documentElement.style.backgroundColor = '#ffffff';
+                document.body.style.backgroundColor = '#ffffff';
                 window.location.href = href;
             }, 800);
         });
