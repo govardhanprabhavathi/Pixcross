@@ -892,6 +892,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
             e.preventDefault();
             
+            // Check if navigating to homepage
+            const isToHomepage = href === './index.html' || href === 'index.html' || href === '/' || href.endsWith('/index.html');
+            
+            if (isToHomepage) {
+                // Navigate instantly to homepage so the dedicated white homepage preloader runs immediately,
+                // without showing the global neon green overlay first.
+                document.documentElement.style.backgroundColor = '#ffffff';
+                document.body.style.backgroundColor = '#ffffff';
+                window.location.href = href;
+                return;
+            }
+
             overlay.classList.remove('is-revealing');
             overlay.classList.add('is-covering');
             
