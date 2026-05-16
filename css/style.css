@@ -3637,29 +3637,15 @@ a {
 @media (max-width: 768px) {
     .cookie-banner {
         flex-direction: column;
-        padding: 24px;
-        gap: 16px;
-        border-radius: 16px;
+        padding: 20px;
+        gap: 15px;
+        border-radius: 12px;
         text-align: center;
-        
-        /* Center alignment */
-        bottom: auto;
-        top: 50%;
-        left: 50%;
-        right: auto;
-        width: 85%;
-        max-width: 340px;
-        margin: 0;
-        
-        /* Popup Animation Start State */
-        transform: translate(-50%, -30%) scale(0.95);
-        opacity: 0;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-    }
-
-    .cookie-banner.show {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 1;
+        bottom: 20px;
+        left: 2.5vw;
+        right: 2.5vw;
+        width: 95vw;
+        max-width: none;
     }
 
     .cookie-buttons {
