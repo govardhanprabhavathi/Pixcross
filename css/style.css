@@ -3688,6 +3688,18 @@ body.cal-modal-open .fs-menu {
 }
 
 @media (max-width: 900px) {
+    .minimal-contact-section {
+        padding-top: 10vh !important;
+    }
+
+    .desktop-hero-text {
+        display: none !important;
+    }
+
+    .mobile-hero-text {
+        display: block !important;
+    }
+
     .contact-new-grid {
         grid-template-columns: 1fr !important;
     }
