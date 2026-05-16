@@ -3670,3 +3670,45 @@ body.cal-modal-open .fs-menu {
     pointer-events: none;
     user-select: none;
 }
+
+/* ==========================================================================
+   New Contact Grid
+   ========================================================================== */
+.no-pop:hover {
+    transform: none !important;
+}
+
+.cng-email-hover {
+    transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+.cng-email-hover:hover {
+    background-color: #0b0b0b !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 900px) {
+    .contact-new-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .cng-col {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 1.5rem 0 !important;
+        min-height: auto !important;
+    }
+
+    .cng-col:last-child {
+        border-bottom: none;
+    }
+
+    .cng-reach-out,
+    .cng-col-3 {
+        display: none !important;
+    }
+
+    .cng-phone-block {
+        margin-top: 0 !important;
+    }
+}
