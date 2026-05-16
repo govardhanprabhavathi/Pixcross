@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (hpPreloader && hpWipePanels.length > 0) {
         document.body.style.overflow = 'hidden';
-        
+
         // Ensure panels start at bottom
         hpWipePanels.forEach(panel => {
             panel.style.transition = 'none';
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 2. When covered, hide white BG and show text
             setTimeout(() => {
                 if (hpPreloaderBg) hpPreloaderBg.style.display = 'none'; // Hide white background so we see website when green leaves
-                
+
                 if (hpPreloaderText) {
                     hpPreloaderText.classList.add('is-visible');
                 }
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fsMenuClose = document.getElementById('fsMenuClose');
     const wipeContainer = document.getElementById('menuWipeContainer');
     let wipePanels = wipeContainer ? wipeContainer.querySelectorAll('.menu-wipe-panel') : [];
-    
+
     let isMenuAnimating = false;
 
     // Helper: Staggered Wipe Up Animation
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
             panel.style.transition = 'none';
             panel.style.transform = 'translateY(100%)';
         });
-        
+
         // Force reflow
         void wipePanels[0].offsetWidth;
 
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // When fully covered (0.6s + 0.3s max delay = 0.9s)
         setTimeout(() => {
-            if(callbackAtCover) callbackAtCover();
+            if (callbackAtCover) callbackAtCover();
 
             // Animate up to reveal
             wipePanels.forEach((panel, index) => {
@@ -102,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // When fully revealed
             setTimeout(() => {
                 isMenuAnimating = false;
-                if(callbackAtEnd) callbackAtEnd();
+                if (callbackAtEnd) callbackAtEnd();
             }, 900);
         }, 900);
     };
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const length = Math.max(oldText.length, newText.length);
         let frame = 0;
         const totalFrames = Math.floor(duration / 16);
-        
+
         const update = () => {
             let output = '';
             for (let i = 0; i < length; i++) {
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
             element.innerText = output;
-            
+
             if (frame < totalFrames) {
                 frame++;
                 requestAnimationFrame(update);
@@ -135,13 +135,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 element.innerText = newText;
             }
         };
-        
+
         update();
     };
 
     menuBtn.addEventListener('click', () => {
         if (isMenuAnimating) return;
-        
+
         const isOpening = !fsMenu.classList.contains('is-active');
         const menuBtnText = menuBtn.querySelector('.menu-text');
 
@@ -152,22 +152,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     fsMenu.classList.add('is-active');
                     if (menuBtnText) scrambleText(menuBtnText, 'CLOSE');
                 },
-                () => {}
+                () => { }
             );
         } else {
             menuBtn.classList.remove('active');
-            
+
             // Trigger Glitch on content before wiping
             fsMenuContent.classList.add('glitch-effect');
             if (menuBtnText) scrambleText(menuBtnText, 'MENU');
-            
+
             setTimeout(() => {
                 playWipeAnimation(
                     () => {
                         fsMenu.classList.remove('is-active');
                         fsMenuContent.classList.remove('glitch-effect');
                     },
-                    () => {}
+                    () => { }
                 );
             }, 300);
         }
@@ -475,10 +475,10 @@ document.addEventListener('DOMContentLoaded', () => {
         function updateCarousel() {
             swSlides.forEach((slide, index) => {
                 slide.className = 'sw-slide'; // Reset classes
-                
+
                 // Calculate relative positions
                 let diff = (index - currentIndex + totalSlides) % totalSlides;
-                
+
                 if (diff === 0) {
                     slide.classList.add('active');
                 } else if (diff === 1) {
@@ -529,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Dot milestones along the SVG path - equally spaced by 16% arc length
         const dotMilestones = [0.1, 0.26, 0.42, 0.58, 0.74, 0.9];
-        
+
         let curveLength = 0;
 
         function positionDots() {
@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 dot.setAttribute('cy', point.y);
             });
         }
-        
+
         // Initial positioning
         positionDots();
         window.addEventListener('resize', () => {
@@ -558,7 +558,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 maxScrollProgress = 0;
                 return;
             }
-            
+
             const words = text.split(' ');
             letterSpans = [];
 
@@ -612,9 +612,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (currentDotIndex !== activeDotIndex) {
                 if (!isAnimatingOut) {
                     isAnimatingOut = true;
-                    
+
                     const hasText = wcuDynamicText.innerHTML !== '';
-                    
+
                     if (hasText) {
                         wcuDynamicText.classList.add('wcu-fade-out');
                     }
@@ -622,13 +622,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => {
                         wcuDynamicText.classList.remove('wcu-fade-out');
                         activeDotIndex = currentDotIndex;
-                        
+
                         if (activeDotIndex !== -1) {
                             setupTextFill(wcuTexts[activeDotIndex]);
                         } else {
                             setupTextFill('');
                         }
-                        
+
                         isAnimatingOut = false;
                         window.dispatchEvent(new Event('scroll'));
                     }, hasText ? 300 : 0);
@@ -653,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 let localProgress = 0;
                 if (progress >= startProgress) {
-                     localProgress = (progress - startProgress) / interval;
+                    localProgress = (progress - startProgress) / interval;
                 }
                 localProgress = Math.max(0, Math.min(1, localProgress));
 
@@ -687,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hours = hours % 12;
             hours = hours ? hours : 12; // the hour '0' should be '12'
             minutes = minutes < 10 ? '0' + minutes : minutes;
-            const strTime = hours + ':' + minutes + ampm;
+            const strTime = hours + ':' + minutes + ampm + ' IST';
             timeTextElement.textContent = strTime;
         }
         updateTime();
@@ -708,7 +708,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Basic validation check
             if (nameInput.value.trim() !== '' && emailInput.checkValidity() && termsInput.checked) {
-                
+
                 // Update Button State to 'THANK YOU'
                 fSubmitBtn.classList.add('success');
                 const btnText = fSubmitBtn.querySelector('.f-btn-text');
@@ -738,101 +738,101 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-    // ASCII Art Generator for PIXCROSS
-    const asciiContainer = document.getElementById('asciiArtContainer');
-    if (asciiContainer) {
-        const cols = 150;
-        const rows = 35;
-        const canvas = document.createElement('canvas');
-        canvas.width = cols;
-        canvas.height = rows;
-        const ctx = canvas.getContext('2d');
-        
-        ctx.fillStyle = 'white';
-        ctx.fillRect(0, 0, cols, rows);
-        
-        // Calculate perfect font size
-        ctx.font = '900 100px "Arial Black", Arial, sans-serif';
-        const textWidth = ctx.measureText('PIXCROSS').width;
-        const scale = (cols - 10) / textWidth;
-        const finalFontSize = Math.floor(100 * scale);
-        
-        ctx.fillStyle = 'black';
-        ctx.font = `900 ${finalFontSize}px "Arial Black", Arial, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('PIXCROSS', cols / 2, rows / 2 + 2);
-        
-        const imageData = ctx.getImageData(0, 0, cols, rows).data;
-        const asciiCharsList = '!@#$%^&*()_+-=[]{}|;:,.<>?/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        
-        let htmlRows = [];
-        
-        for (let y = 0; y < rows; y++) {
-            let rowHtml = '';
-            let hasText = false;
-            for (let x = 0; x < cols; x++) {
-                const index = (y * cols + x) * 4;
-                const r = imageData[index]; // red channel
-                
-                if (r < 128) {
-                    const randomChar = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
-                    rowHtml += `<span class="tiny-char" data-x="${x}" data-y="${y}">${randomChar}</span>`;
-                    hasText = true;
-                } else {
-                    rowHtml += ' ';
-                }
-            }
-            if (hasText) {
-                htmlRows.push(`<div>${rowHtml}</div>`);
+// ASCII Art Generator for PIXCROSS
+const asciiContainer = document.getElementById('asciiArtContainer');
+if (asciiContainer) {
+    const cols = 150;
+    const rows = 35;
+    const canvas = document.createElement('canvas');
+    canvas.width = cols;
+    canvas.height = rows;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, cols, rows);
+
+    // Calculate perfect font size
+    ctx.font = '900 100px "Arial Black", Arial, sans-serif';
+    const textWidth = ctx.measureText('PIXCROSS').width;
+    const scale = (cols - 10) / textWidth;
+    const finalFontSize = Math.floor(100 * scale);
+
+    ctx.fillStyle = 'black';
+    ctx.font = `900 ${finalFontSize}px "Arial Black", Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('PIXCROSS', cols / 2, rows / 2 + 2);
+
+    const imageData = ctx.getImageData(0, 0, cols, rows).data;
+    const asciiCharsList = '!@#$%^&*()_+-=[]{}|;:,.<>?/0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    let htmlRows = [];
+
+    for (let y = 0; y < rows; y++) {
+        let rowHtml = '';
+        let hasText = false;
+        for (let x = 0; x < cols; x++) {
+            const index = (y * cols + x) * 4;
+            const r = imageData[index]; // red channel
+
+            if (r < 128) {
+                const randomChar = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+                rowHtml += `<span class="tiny-char" data-x="${x}" data-y="${y}">${randomChar}</span>`;
+                hasText = true;
+            } else {
+                rowHtml += ' ';
             }
         }
-        
-        let html = '<div class="ascii-art-container">' + htmlRows.join('') + '</div>';
-        
-        asciiContainer.innerHTML = html;
-        
-        // Build character coordinate map for quick nearby lookups
-        const charMap = {};
-        const tinyChars = asciiContainer.querySelectorAll('.tiny-char');
-        tinyChars.forEach(char => {
-            charMap[`${char.dataset.x},${char.dataset.y}`] = char;
-        });
-        
-        if (tinyChars.length > 0) {
-            // Continuous flickering
-            setInterval(() => {
-                const flickerCount = Math.max(1, Math.floor(tinyChars.length * 0.05));
-                for (let i = 0; i < flickerCount; i++) {
-                    const randomSpan = tinyChars[Math.floor(Math.random() * tinyChars.length)];
-                    randomSpan.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
-                }
-            }, 50);
+        if (hasText) {
+            htmlRows.push(`<div>${rowHtml}</div>`);
+        }
+    }
 
-            // Clean nearby glow hover effect
-            asciiContainer.addEventListener('mouseover', (e) => {
-                if (e.target.classList.contains('tiny-char')) {
-                    const cx = parseInt(e.target.dataset.x);
-                    const cy = parseInt(e.target.dataset.y);
-                    const radius = 2; // Radius of characters to glow
-                    
-                    e.target.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
-                    
-                    for(let dx = -radius; dx <= radius; dx++) {
-                        for(let dy = -radius; dy <= radius; dy++) {
-                            const char = charMap[`${cx+dx},${cy+dy}`];
-                            if (char) {
-                                char.classList.add('hover-glow');
-                                setTimeout(() => {
-                                    char.classList.remove('hover-glow');
-                                }, 300);
-                            }
+    let html = '<div class="ascii-art-container">' + htmlRows.join('') + '</div>';
+
+    asciiContainer.innerHTML = html;
+
+    // Build character coordinate map for quick nearby lookups
+    const charMap = {};
+    const tinyChars = asciiContainer.querySelectorAll('.tiny-char');
+    tinyChars.forEach(char => {
+        charMap[`${char.dataset.x},${char.dataset.y}`] = char;
+    });
+
+    if (tinyChars.length > 0) {
+        // Continuous flickering
+        setInterval(() => {
+            const flickerCount = Math.max(1, Math.floor(tinyChars.length * 0.05));
+            for (let i = 0; i < flickerCount; i++) {
+                const randomSpan = tinyChars[Math.floor(Math.random() * tinyChars.length)];
+                randomSpan.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+            }
+        }, 50);
+
+        // Clean nearby glow hover effect
+        asciiContainer.addEventListener('mouseover', (e) => {
+            if (e.target.classList.contains('tiny-char')) {
+                const cx = parseInt(e.target.dataset.x);
+                const cy = parseInt(e.target.dataset.y);
+                const radius = 2; // Radius of characters to glow
+
+                e.target.innerText = asciiCharsList[Math.floor(Math.random() * asciiCharsList.length)];
+
+                for (let dx = -radius; dx <= radius; dx++) {
+                    for (let dy = -radius; dy <= radius; dy++) {
+                        const char = charMap[`${cx + dx},${cy + dy}`];
+                        if (char) {
+                            char.classList.add('hover-glow');
+                            setTimeout(() => {
+                                char.classList.remove('hover-glow');
+                            }, 300);
                         }
                     }
                 }
-            });
-        }
+            }
+        });
     }
+}
 
 /* ==========================================================================
    Global Page Transitions
@@ -846,10 +846,10 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay = document.createElement('div');
         overlay.className = 'page-transition-overlay';
         overlay.id = 'pageTransition';
-        
+
         p1 = document.createElement('div');
         p1.className = 'transition-panel';
-        
+
         p1.style.transition = 'none';
         overlay.appendChild(p1);
         document.body.appendChild(overlay);
@@ -862,17 +862,17 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(() => {
             // Restore CSS transition
             if (p1) p1.style.transition = '';
-            
+
             // Trigger the reveal (wipe up)
             overlay.classList.remove('is-covering');
             overlay.classList.add('is-revealing');
-            
+
             setTimeout(() => {
                 overlay.classList.remove('is-revealing');
                 // Reset background color in case BFCache restores this page
                 document.documentElement.style.backgroundColor = '';
                 document.body.style.backgroundColor = '';
-            }, 1000); 
+            }, 1000);
         });
     });
 
@@ -881,7 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
     links.forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
-            
+
             if (!href || href.startsWith('http') || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
                 return;
             }
@@ -891,10 +891,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             e.preventDefault();
-            
+
             // Check if navigating to homepage
             const isToHomepage = href === './index.html' || href === 'index.html' || href === '/' || href.endsWith('/index.html');
-            
+
             if (isToHomepage) {
                 // Navigate instantly to homepage so the dedicated white homepage preloader runs immediately,
                 // without showing the global neon green overlay first.
@@ -906,7 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             overlay.classList.remove('is-revealing');
             overlay.classList.add('is-covering');
-            
+
             setTimeout(() => {
                 // Change the entire document background to white exactly when navigating
                 // This completely eliminates the white/black browser navigation flash!
@@ -930,4 +930,145 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Trigger initial scroll to set correct scales
     window.dispatchEvent(new Event('scroll'));
+
+    // ==========================================================================
+    // Cookie Banner Logic
+    // ==========================================================================
+    if (!localStorage.getItem('cookiesConsent')) {
+        // Create the banner element
+        const cookieBanner = document.createElement('div');
+        cookieBanner.className = 'cookie-banner';
+        cookieBanner.innerHTML = `
+            <div class="cookie-header">
+                <svg class="cookie-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"></path>
+                    <path d="M8.5 8.5v.01"></path>
+                    <path d="M16 12.5v.01"></path>
+                    <path d="M12 16v.01"></path>
+                    <path d="M11 11v.01"></path>
+                    <path d="M16 9v.01"></path>
+                </svg>
+                <p class="cookie-text">We use cookies to improve your experience.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn reject" id="cookieReject">Reject</button>
+                <button class="cookie-btn accept" id="cookieAccept">Accept</button>
+            </div>
+        `;
+        document.body.appendChild(cookieBanner);
+
+        // Show banner with a slight delay for smooth entry (Wait for preloader to finish)
+        setTimeout(() => {
+            cookieBanner.classList.add('show');
+        }, 4000);
+
+        // Handle Accept
+        document.getElementById('cookieAccept').addEventListener('click', () => {
+            localStorage.setItem('cookiesConsent', 'accepted');
+            cookieBanner.classList.remove('show');
+            setTimeout(() => cookieBanner.remove(), 600); // Wait for transition
+        });
+
+        // Handle Reject
+        document.getElementById('cookieReject').addEventListener('click', () => {
+            localStorage.setItem('cookiesConsent', 'rejected');
+            cookieBanner.classList.remove('show');
+            setTimeout(() => cookieBanner.remove(), 600); // Wait for transition
+        });
+    }
+
+    // ==========================================================================
+    // Cal.com Integration
+    // ==========================================================================
+    (function (C, A, L) {
+        let p = function (a, ar) { a.q.push(ar); };
+        let d = C.document;
+        C.Cal = C.Cal || function () {
+            let cal = C.Cal; let ar = arguments;
+            if (!cal.loaded) {
+                cal.ns = {}; cal.q = cal.q || [];
+                d.head.appendChild(d.createElement("script")).src = A;
+                cal.loaded = true;
+            }
+            if (ar[0] === L) {
+                const api = function () { p(api, arguments); };
+                const namespace = ar[1];
+                api.q = api.q || [];
+                if (typeof namespace === "string") {
+                    cal.ns[namespace] = cal.ns[namespace] || api;
+                    p(cal.ns[namespace], ar);
+                    p(cal, ["initNamespace", namespace]);
+                } else p(cal, ar);
+                return;
+            }
+            p(cal, ar);
+        };
+    })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    Cal("init", { origin: "https://app.cal.com" });
+    
+    Cal("ui", {
+        styles: { branding: { brandColor: "#ccff00" } },
+        hideEventTypeDetails: false,
+        layout: "month_view"
+    });
+
+    // Prevent page jump for any data-cal-link and trigger blur
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-cal-link]')) {
+            e.preventDefault();
+            
+            // Add the blur class slightly delayed so the modal has time to init
+            setTimeout(() => {
+                document.body.classList.add('cal-modal-open');
+            }, 50);
+            
+            let iframeFound = false;
+            
+            // Poll to detect when Cal.com iframe is closed/removed
+            const poll = setInterval(() => {
+                const iframes = Array.from(document.querySelectorAll('iframe'));
+                const calIframe = iframes.find(ifr => ifr.src.includes('cal.com'));
+                
+                if (calIframe) {
+                    iframeFound = true;
+                    // Check if it or any of its parents are hidden
+                    let isHidden = false;
+                    let parent = calIframe;
+                    while (parent && parent !== document.body && parent !== document.documentElement) {
+                        const style = window.getComputedStyle(parent);
+                        if (
+                            style.display === 'none' || 
+                            style.visibility === 'hidden' || 
+                            style.opacity === '0' || 
+                            parent.hasAttribute('hidden') || 
+                            (parent.tagName === 'DIALOG' && !parent.open) ||
+                            (parent.classList && parent.classList.contains('hidden'))
+                        ) {
+                            isHidden = true;
+                            break;
+                        }
+                        parent = parent.parentElement;
+                    }
+
+                    if (isHidden) {
+                        document.body.classList.remove('cal-modal-open');
+                        clearInterval(poll);
+                    }
+                } else if (iframeFound) {
+                    // It was found before, but now it's gone from DOM
+                    document.body.classList.remove('cal-modal-open');
+                    clearInterval(poll);
+                }
+            }, 300);
+            
+            // Safety timeout: if iframe never appears within 10 seconds, clear interval
+            setTimeout(() => {
+                if (!iframeFound) {
+                    clearInterval(poll);
+                    document.body.classList.remove('cal-modal-open');
+                }
+            }, 10000);
+        }
+    });
 });

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask a Question | PIXCROSS</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Have a question? Reach out to PIXCROSS, a premium design agency.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- Page Transition Overlay -->
+    <div class="page-transition-overlay is-covering" id="pageTransition">
+        <div class="transition-panel"></div>
+    </div>
+
+    <!-- Preloader -->
+    <div id="pixel-preloader" class="pixel-preloader" style="display: none;">
+        <div id="pixel-grid" class="pixel-grid"></div>
+        <div id="pixel-text-container" class="pixel-text-container">
+            <h1 class="preloader-title">
+                <span style="animation-delay: 0.1s">P</span>
+                <span style="animation-delay: 0.2s">I</span>
+                <span style="animation-delay: 0.3s">X</span>
+                <span style="animation-delay: 0.4s">C</span>
+                <span style="animation-delay: 0.5s">R</span>
+                <span style="animation-delay: 0.6s">O</span>
+                <span style="animation-delay: 0.7s">S</span>
+                <span style="animation-delay: 0.8s">S</span>
+            </h1>
+            <h2 class="preloader-subtitle">DIGITAL DESIGN STUDIO</h2>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="sticky-header">
+        <a href="./index.html" class="logo-text">PIXCROSS</a>
+        <button class="menu-btn" aria-label="Toggle Menu">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="menu-text">MENU</span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="page-hero-section"
+            style="min-height: 40vh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 5vh;">
+            <div class="h-r2-c1">
+                <div class="rolling-text-container" style="padding-top: 10vh;">
+                    <div class="rolling-text-track">
+                        <span class="rolling-text">HAVE A QUESTION?</span>
+                        <span class="rolling-text-separator">*</span>
+                        <span class="rolling-text">HAVE A QUESTION?</span>
+                        <span class="rolling-text-separator">*</span>
+                        <span class="rolling-text">HAVE A QUESTION?</span>
+                        <span class="rolling-text-separator">*</span>
+                        <span class="rolling-text">HAVE A QUESTION?</span>
+                        <span class="rolling-text-separator">*</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section"
+            style="background-color: #f4f4f0; padding: 10vh 2.5vw; position: relative; z-index: 2; color: #0b0b0b;">
+            <div class="grid-overlay" style="border-color: rgba(0,0,0,0.05);">
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+            </div>
+
+            <div class="contact-form-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; position: relative; z-index: 2;">
+                <!-- Left Column: Info -->
+                <div style="display: flex; flex-direction: column; gap: 4rem;">
+                    <div>
+                        <h2
+                            style="font-family: 'Anton', sans-serif; font-size: clamp(3rem, 5vw, 5rem); margin: 0; line-height: 1; letter-spacing: 2px; color: #0b0b0b;">
+                            ASK US ANYTHING</h2>
+                        <a href="mailto:HELLO@PIXCROSS.COM"
+                            style="font-family: var(--font-corporate); font-size: 1.5rem; color: #ccff00; text-decoration: none; font-weight: 700; margin-top: 1rem; display: block;">HELLO@PIXCROSS.COM</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Form -->
+                <div>
+                    <!-- Web3Forms + CRM Integration -->
+                    <form id="askForm" action="https://api.web3forms.com/submit" method="POST"
+                        style="display: flex; flex-direction: column; gap: 2rem;">
+                        <!-- Replace with your Web3Forms Access Key -->
+                        <input type="hidden" name="access_key" value="44e3f6ae-569d-4232-ac6a-e71766b48ba5">
+                        <input type="hidden" name="subject" value="New Question from PIXCROSS Website">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                        <style>
+                            .light-form-input::placeholder {
+                                color: rgba(0, 0, 0, 0.4);
+                            }
+                        </style>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label
+                                style="font-family: var(--font-corporate); font-size: 0.8rem; font-weight: 700; color: #555; text-transform: uppercase;">Your
+                                Name</label>
+                            <input type="text" name="name" placeholder="John Doe" class="light-form-input" required
+                                style="background: none; border: none; border-bottom: 1px solid rgba(0,0,0,0.2); color: #0b0b0b; font-family: var(--font-corporate); font-size: 1.2rem; padding: 0.5rem 0; outline: none; transition: border-color 0.3s ease;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label
+                                style="font-family: var(--font-corporate); font-size: 0.8rem; font-weight: 700; color: #555; text-transform: uppercase;">Your
+                                Email</label>
+                            <input type="email" name="email" placeholder="john@example.com" class="light-form-input"
+                                required
+                                style="background: none; border: none; border-bottom: 1px solid rgba(0,0,0,0.2); color: #0b0b0b; font-family: var(--font-corporate); font-size: 1.2rem; padding: 0.5rem 0; outline: none; transition: border-color 0.3s ease;">
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label
+                                style="font-family: var(--font-corporate); font-size: 0.8rem; font-weight: 700; color: #555; text-transform: uppercase;">Your
+                                Question</label>
+                            <textarea name="message" placeholder="What would you like to know?" rows="4"
+                                class="light-form-input" required
+                                style="background: none; border: none; border-bottom: 1px solid rgba(0,0,0,0.2); color: #0b0b0b; font-family: var(--font-corporate); font-size: 1.2rem; padding: 0.5rem 0; outline: none; transition: border-color 0.3s ease; resize: none;"></textarea>
+                        </div>
+                        <button type="submit" class="f-submit-btn"
+                            style="margin-top: 2rem; height: 4.5rem; width: 100%; max-width: 300px; background-color: #0b0b0b; color: #fff; cursor: pointer; border: none;">
+                            <span class="f-btn-text" style="color: #fff;">SEND QUESTION</span>
+                            <span class="f-btn-icon">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ccff00"
+                                    stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Success Message Container -->
+                    <div id="formResult" style="display: none; padding: 1.5rem; background-color: #ccff00; color: #0b0b0b; font-family: var(--font-corporate); font-size: 1rem; font-weight: 700; border-radius: 8px; margin-top: 2rem; border: 1px solid rgba(0,0,0,0.1);">
+                        THANK YOU! WE'LL BE IN TOUCH SHORTLY.
+                    </div>
+
+                    <!-- Dual Submit Interceptor Script -->
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            const form = document.getElementById('askForm');
+                            const result = document.getElementById('formResult');
+                            const submitBtn = form.querySelector('button[type="submit"]');
+                            const originalBtnContent = submitBtn.innerHTML;
+
+                            form.addEventListener('submit', function(e) {
+                                e.preventDefault(); // Stop default browser redirect
+                                
+                                const formData = new FormData(form);
+                                const object = Object.fromEntries(formData);
+                                const json = JSON.stringify(object);
+
+                                submitBtn.innerHTML = "<span style='color: #fff;'>SENDING...</span>";
+                                
+                                // 1. Send to Web3Forms (for Email Notifications)
+                                const web3Promise = fetch('https://api.web3forms.com/submit', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'Accept': 'application/json'
+                                    },
+                                    body: json
+                                });
+
+                                // 2. Send to CRM Webhook (Zapier or Make.com)
+                                const webhookUrl = 'YOUR_ZAPIER_OR_MAKE_WEBHOOK_URL_HERE'; // <-- Replace this!
+                                let webhookPromise = Promise.resolve(); // Default empty promise if not set
+                                
+                                if (webhookUrl !== 'YOUR_ZAPIER_OR_MAKE_WEBHOOK_URL_HERE') {
+                                    webhookPromise = fetch(webhookUrl, {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                        body: json
+                                    }).catch(err => console.error('CRM Webhook error:', err));
+                                }
+
+                                // Wait for both requests to finish
+                                Promise.all([web3Promise, webhookPromise])
+                                    .then(async (responses) => {
+                                        const web3Res = responses[0];
+                                        if (web3Res.status == 200) {
+                                            result.style.display = "block";
+                                            form.reset();
+                                            submitBtn.innerHTML = "<span style='color: #fff;'>SENT SUCCESSFULLY</span>";
+                                            setTimeout(() => {
+                                                result.style.display = "none";
+                                                submitBtn.innerHTML = originalBtnContent;
+                                            }, 5000);
+                                        } else {
+                                            result.innerHTML = "Something went wrong! Please try again.";
+                                            result.style.backgroundColor = "#ff4444";
+                                            result.style.color = "white";
+                                            result.style.display = "block";
+                                            submitBtn.innerHTML = originalBtnContent;
+                                        }
+                                    })
+                                    .catch(error => {
+                                        console.log(error);
+                                        result.innerHTML = "Something went wrong! Please try again.";
+                                        result.style.backgroundColor = "#ff4444";
+                                        result.style.color = "white";
+                                        result.style.display = "block";
+                                        submitBtn.innerHTML = originalBtnContent;
+                                    });
+                            });
+                        });
+                    </script>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Huge Glitch Text Section -->
+        <section class="huge-text-section">
+            <div class="huge-text-inner" id="asciiArtContainer">
+                <!-- ASCII art injected via JS -->
+            </div>
+        </section>
+
+        <!-- Sub Footer Section -->
+        <section class="sub-footer-section">
+            <div class="sub-footer-inner">
+                <!-- Top Row -->
+                <div class="sf-row-top">
+                    <div class="sf-logo-large">PIXCROSS</div>
+                    <div class="sf-nav">
+                        <a href="./index.html" class="sf-nav-link">HOME</a>
+                        <a href="./about.html" class="sf-nav-link">ABOUT</a>
+                        <a href="./work.html" class="sf-nav-link">WORK</a>
+                        <a href="./contact.html" class="sf-nav-link">CONTACT</a>
+                        <a href="./404.html" class="sf-nav-link">404</a>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="sf-row-bottom">
+                    <div class="sf-col-left">
+                        <a href="./privacy.html" class="sf-link">PRIVACY POLICY</a>
+                    </div>
+                    <div class="sf-col-center">
+                        <div class="sf-framer">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            BUILT BY PIXCROSS
+                        </div>
+                    </div>
+                    <div class="sf-col-right">
+                        <a href="./terms.html" class="sf-link">TERMS OF SERVE</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="./js/script.js"></script>
+
+
+
+    <!-- Full Screen Menu -->
+    <div class="fs-menu" id="fsMenu">
+        <div class="fs-menu-bg">
+            <div class="fs-menu-bg-line"></div>
+            <div class="fs-menu-bg-line"></div>
+            <div class="fs-menu-bg-line"></div>
+            <div class="fs-menu-bg-line"></div>
+        </div>
+
+        <div class="fs-menu-content" id="fsMenuContent">
+            <!-- Left Card (Desktop only, Col 1) -->
+            <div class="fs-menu-left">
+                <div class="fs-menu-card-wrapper" style="border: none;">
+                    <!-- Main Card completely filled with image -->
+                    <div class="fs-menu-card" style="padding: 0; width: 100%; height: 100%;">
+                        <img src="./assets/menu_pic.png" class="fs-menu-card-img" alt="Featured Work"
+                            style="height: 100%; width: 100%; opacity: 1; border-radius: 8px;"
+                            onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty Col 2 -->
+            <div class="fs-menu-col-2"></div>
+
+            <!-- Right Links (Col 3-4) -->
+            <div class="fs-menu-right">
+                <div class="fs-menu-links">
+                    <a href="./index.html" class="fs-menu-link" data-text="HOME"><span>HOME</span></a>
+                    <a href="./about.html" class="fs-menu-link" data-text="ABOUT"><span>ABOUT</span></a>
+                    <a href="./work.html" class="fs-menu-link" data-text="WORK"><span>WORK</span></a>
+                    <a href="./contact.html" class="fs-menu-link" data-text="CONTACT"><span>CONTACT</span></a>
+                    <a href="./404.html" class="fs-menu-link" data-text="404"><span>404</span></a>
+                </div>
+
+                <div class="fs-menu-contact">
+                    <div class="fs-menu-phone">+91 9380519172</div>
+                    <a href="mailto:SALES@PIXCROSS.COM" class="fs-menu-email">SALES@PIXCROSS.COM</a>
+                </div>
+
+                <div class="fs-menu-socials">
+                    <div class="fs-menu-socials-title">[SOCIALS]</div>
+                    <a href="#" class="fs-menu-social-link"><span>1.0</span> X / TWITTER</a>
+                    <a href="#" class="fs-menu-social-link"><span>1.2</span> INSTAGRAM</a>
+                    <a href="#" class="fs-menu-social-link"><span>1.1</span> LINKEDIN</a>
+                    <a href="#" class="fs-menu-social-link"><span>1.3</span> YOUTUBE</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4-Column Wipe Transition -->
+    <div class="menu-wipe-container" id="menuWipeContainer">
+        <div class="menu-wipe-panel"></div>
+        <div class="menu-wipe-panel"></div>
+        <div class="menu-wipe-panel"></div>
+        <div class="menu-wipe-panel"></div>
+    </div>
+
+</body>
+
+</html>

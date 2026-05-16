@@ -1354,7 +1354,6 @@ a {
     align-items: center;
     text-align: center;
     gap: clamp(3rem, 3vh, 3rem);
-    box-shadow: 1px 0 0 #ccff00, -1px 0 0 #ccff00;
 }
 
 .wcu-title {
@@ -3286,19 +3285,35 @@ a {
     cursor: grabbing;
 }
 
-.gallery-bg-text {
+.gallery-bg-text-container {
     position: absolute;
-    top: 50%;
+    top: 45%;
     left: 50%;
     transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.gallery-bg-text {
     font-family: var(--font-corporate);
     font-size: clamp(1rem, 3vw, 3rem);
     font-weight: 900;
     color: #ccff00;
-    z-index: 0;
     white-space: nowrap;
-    pointer-events: none;
     letter-spacing: -0.02em;
+}
+
+.gallery-bg-subtext {
+    font-family: var(--font-corporate);
+    font-size: clamp(0.7rem, 1vw, 1rem);
+    font-weight: 600;
+    color: #1e1e1e;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .work-gallery-canvas {
@@ -3470,4 +3485,182 @@ a {
     top: 81%;
     left: 82%;
     width: 14%;
+}
+
+/* ==========================================================================
+   Cookie Banner
+   ========================================================================== */
+.cookie-banner {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    transform: translateY(200%);
+    background-color: #f4f4f0;
+    padding: 20px 25px;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    z-index: 99999;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    width: auto;
+    max-width: 550px;
+}
+
+.cookie-banner.show {
+    transform: translateY(0);
+}
+
+.cookie-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cookie-icon {
+    flex-shrink: 0;
+    margin-top: 0;
+}
+
+.cookie-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+}
+
+.cookie-buttons {
+    display: flex;
+    gap: 15px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+.cookie-btn {
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.cookie-btn.accept {
+    background-color: #ccff00;
+    border: 1px solid #ccff00;
+    color: #000;
+}
+
+.cookie-btn.accept:hover {
+    background-color: #b9e507;
+    border-color: #ccff00;
+    color: #000;
+}
+
+.cookie-btn.reject {
+    background-color: #f4f4f0;
+    border: 1px solid #ccff00;
+    color: #1a1a1a;
+}
+
+.cookie-btn.reject:hover {
+    background-color: #ffffff;
+    border-color: #ccff00;
+    color: #000;
+}
+
+/* ==========================================================================
+   Mobile Sticky Process Cards
+   ========================================================================== */
+@media (max-width: 768px) {
+    .process-heading-container {
+        position: sticky !important;
+        top: 80px;
+        /* Below the header */
+        z-index: 5;
+        background-color: #f4f4f0;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        margin-top: -1rem;
+    }
+
+    .process-cards-container {
+        display: flex !important;
+        flex-direction: column;
+        gap: 60vh !important;
+        /* Huge gap allows each card to rise up individually */
+        padding-bottom: 20vh !important;
+    }
+
+    .process-card {
+        position: sticky !important;
+        height: max-content;
+        min-height: 250px;
+        border-radius: 10px 10px 0 0;
+        border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .process-card:nth-child(1) {
+        top: 160px;
+        z-index: 10;
+    }
+
+    .process-card:nth-child(2) {
+        top: 180px;
+        z-index: 11;
+    }
+
+    .process-card:nth-child(3) {
+        top: 200px;
+        z-index: 12;
+    }
+
+    .process-card:nth-child(4) {
+        top: 220px;
+        z-index: 13;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .cookie-banner {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        border-radius: 12px;
+        text-align: center;
+        bottom: 20px;
+    }
+
+    .cookie-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Cal.com Background Blur Effect
+   ========================================================================== */
+main, header.sticky-header, .fs-menu {
+    transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.cal-modal-open main, 
+body.cal-modal-open header.sticky-header,
+body.cal-modal-open .fs-menu {
+    filter: blur(15px) brightness(0.6) !important;
+    pointer-events: none;
+    user-select: none;
 }

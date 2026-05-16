@@ -73,22 +73,27 @@ document.addEventListener('DOMContentLoaded', () => {
         currentY += (targetY - currentY) * 0.2;
 
         // INFINITE WRAP MATH
-        // If we move too far right (currentX > -0.5 * blockWidth)
-        // We snap back left by blockWidth
-        if (currentX > -blockWidth * 0.5) {
+        // Use while loops to catch very fast scrolling that might jump >1 blockWidth
+        while (currentX > -blockWidth * 0.5) {
             currentX -= blockWidth;
             targetX -= blockWidth;
-        } else if (currentX < -blockWidth * 1.5) {
+            startX -= blockWidth; // Fix drag glitch
+        }
+        while (currentX < -blockWidth * 1.5) {
             currentX += blockWidth;
             targetX += blockWidth;
+            startX += blockWidth; // Fix drag glitch
         }
 
-        if (currentY > -blockHeight * 0.5) {
+        while (currentY > -blockHeight * 0.5) {
             currentY -= blockHeight;
             targetY -= blockHeight;
-        } else if (currentY < -blockHeight * 1.5) {
+            startY -= blockHeight; // Fix drag glitch
+        }
+        while (currentY < -blockHeight * 1.5) {
             currentY += blockHeight;
             targetY += blockHeight;
+            startY += blockHeight; // Fix drag glitch
         }
 
         // Apply

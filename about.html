@@ -45,7 +45,7 @@
 
     <!-- Header Section -->
     <header class="sticky-header">
-        <a href="./index.html" class="logo-text">PIXCROSS®</a>
+        <a href="./index.html" class="logo-text">PIXCROSS</a>
         <button class="menu-btn" aria-label="Toggle Menu">
             <div class="menu-icon">
                 <span></span>
@@ -103,63 +103,90 @@
             </div>
         </section>
 
-        <!-- Team Section -->
-        <section class="about-team-section"
-            style="background-color: #f4f4f0; color: #f4f4f0; padding: 10vh 0; position: relative; z-index: 2;">
-            <div class="grid-overlay" style="border-color: rgba(255,255,255,0.1);">
-                <div class="grid-line" style="background-color: rgba(255,255,255,0.1);"></div>
-                <div class="grid-line" style="background-color: rgba(255,255,255,0.1);"></div>
-                <div class="grid-line" style="background-color: rgba(255,255,255,0.1);"></div>
-                <div class="grid-line" style="background-color: rgba(255,255,255,0.1);"></div>
-                <div class="grid-line" style="background-color: rgba(255,255,255,0.1);"></div>
+        <!-- Process Section (Replaced Team Section) -->
+        <section class="about-process-section"
+            style="background-color: #f4f4f0; color: #0b0b0b; padding: 15vh 0; position: relative; z-index: 2;">
+            <div class="grid-overlay" style="border-color: rgba(0,0,0,0.05);">
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
+                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
             </div>
 
-            <div style="grid-column: 1 / 5; margin-left: 2.5vw; margin-bottom: 5vh; z-index: 2;">
+            <div class="process-heading-container" style="grid-column: 1 / 5; margin-left: 2.5vw; margin-bottom: 8vh; z-index: 2;">
                 <h2
-                    style="font-family: 'Anton', sans-serif; font-size: clamp(2rem, 4vw, 4rem); color: #ccff00; margin: 0;">
-                    CORE TEAM</h2>
+                    style="font-family: 'Anton', sans-serif; font-size: clamp(3rem, 5vw, 5rem); color: #0b0b0b; margin: 0; line-height: 1; letter-spacing: 1px;">
+                    HOW WE DO IT</h2>
             </div>
 
-            <div
-                style="grid-column: 1 / 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5vw; padding: 0 2.5vw; z-index: 2; position: relative;">
-                <!-- Team Member 1 -->
-                <div
-                    style="border: 1px solid rgba(0,0,0,0.1); padding: 2rem; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                    <img src="./assets/profile1.jpeg"
-                        style="width: 60%; aspect-ratio: 1; object-fit: cover; filter: grayscale(100%); margin-bottom: 1rem;"
-                        alt="Managing Director">
-                    <h3 style="font-family: 'Anton', sans-serif; font-size: 1.5rem; margin: 0; color: #0b0b0b;">
-                        MICHAEL SHORE</h3>
+            <div class="process-cards-container"
+                style="grid-column: 1 / 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3vw; padding: 0 2.5vw; z-index: 2; position: relative;">
+
+                <!-- Step 1 -->
+                <div class="process-card"
+                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
+                    <div
+                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
+                        01</div>
+                    <h3
+                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
+                        DISCOVER</h3>
                     <p
-                        style="font-family: var(--font-corporate); color: #0b0b0b; font-weight: 700; font-size: 0.8rem; margin-top: 0.5rem;">
-                        MANAGING DIRECTOR</p>
+                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
+                        We begin by understanding your brand, audience, goals, and vision to build a strong creative
+                        foundation.
+                    </p>
                 </div>
 
-                <!-- Team Member 2 -->
-                <div
-                    style="border: 1px solid rgba(0,0,0,0.1); padding: 2rem; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                    <img src="./assets/profile2.jpeg"
-                        style="width: 60%; aspect-ratio: 1; object-fit: cover; filter: grayscale(100%); margin-bottom: 1rem;"
-                        alt="Govardhan Yasani">
-                    <h3 style="font-family: 'Anton', sans-serif; font-size: 1.5rem; margin: 0; color: #0b0b0b;">
-                        GOVARDHAN YASANI</h3>
+                <!-- Step 2 -->
+                <div class="process-card"
+                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
+                    <div
+                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
+                        02</div>
+                    <h3
+                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
+                        STRATEGIZE</h3>
                     <p
-                        style="font-family: var(--font-corporate); color: #0b0b0b; font-weight: 700; font-size: 0.8rem; margin-top: 0.5rem;">
-                        GRAPHIC DESIGNER & LEAD ENGINEER</p>
+                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
+                        Through research and planning, we define the structure, direction, and creative approach that
+                        aligns with your brand identity.
+                    </p>
                 </div>
 
-                <!-- Team Member 3 -->
-                <div
-                    style="border: 1px solid rgba(0,0,0,0.1); padding: 2rem; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center;">
-                    <img src="./assets/profile3.png"
-                        style="width: 60%; aspect-ratio: 1; object-fit: cover; filter: grayscale(100%); margin-bottom: 1rem;"
-                        alt="Project Manager">
-                    <h3 style="font-family: 'Anton', sans-serif; font-size: 1.5rem; margin: 0; color: #0b0b0b;">
-                        ANUSHKA S</h3>
+                <!-- Step 3 -->
+                <div class="process-card"
+                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
+                    <div
+                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
+                        03</div>
+                    <h3
+                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
+                        DESIGN</h3>
                     <p
-                        style="font-family: var(--font-corporate); color: #0b0b0b; font-weight: 700; font-size: 0.8rem; margin-top: 0.5rem;">
-                        PROJECT MANAGER</p>
+                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
+                        We craft polished, high-performance visuals and interfaces designed to create engaging and
+                        memorable user experiences.
+                    </p>
                 </div>
+
+                <!-- Step 4 -->
+                <div class="process-card"
+                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
+                    <div
+                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
+                        04</div>
+                    <h3
+                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
+                        DELIVER</h3>
+                    <p
+                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
+                        From final assets to launch-ready experiences, we deliver optimized solutions built to help
+                        brands grow and stand out digitally.
+                    </p>
+                </div>
+
             </div>
         </section>
         <!-- Footer Section -->
@@ -177,7 +204,7 @@
             <div class="sub-footer-inner">
                 <!-- Top Row -->
                 <div class="sf-row-top">
-                    <div class="sf-logo-large">PIXCROSS®</div>
+                    <div class="sf-logo-large">PIXCROSS</div>
                     <div class="sf-nav">
                         <a href="./index.html" class="sf-nav-link">HOME</a>
                         <a href="./about.html" class="sf-nav-link">ABOUT</a>

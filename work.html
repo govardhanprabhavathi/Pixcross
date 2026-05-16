@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PIXCROSS | Work Gallery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400..900&family=Pinyon+Script&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body style="overflow: hidden; background-color: #ffffff; touch-action: none;">
 
     <!-- Page Transition Overlay -->
@@ -18,7 +22,7 @@
 
     <!-- Header Section -->
     <header class="sticky-header">
-        <a href="./index.html" class="logo-text">PIXCROSS®</a>
+        <a href="./index.html" class="logo-text">PIXCROSS</a>
         <button class="menu-btn" aria-label="Toggle Menu">
             <div class="menu-icon">
                 <span></span>
@@ -32,8 +36,11 @@
     <!-- Draggable Gallery Viewport -->
     <main class="work-gallery-viewport" id="galleryViewport">
         <!-- Huge background text -->
-        <div class="gallery-bg-text">OUR CREATIVITY</div>
-        
+        <div class="gallery-bg-text-container">
+            <div class="gallery-bg-text">ENDLESS CREATIVITY</div>
+            <div class="gallery-bg-subtext">ON ENDLESS CANVAS</div>
+        </div>
+
         <div class="work-gallery-canvas" id="galleryCanvas">
             <!-- JavaScript will clone this base block to form a 3x3 grid -->
             <div class="gallery-block" id="baseBlock">
@@ -73,7 +80,8 @@
             <div class="fs-menu-left">
                 <div class="fs-menu-card-wrapper" style="border: none;">
                     <div class="fs-menu-card" style="padding: 0; width: 100%; height: 100%;">
-                        <img src="./assets/menu_pic.png" class="fs-menu-card-img" alt="Featured Work" style="height: 100%; width: 100%; opacity: 1; border-radius: 8px;">
+                        <img src="./assets/menu_pic.png" class="fs-menu-card-img" alt="Featured Work"
+                            style="height: 100%; width: 100%; opacity: 1; border-radius: 8px;">
                     </div>
                 </div>
             </div>
@@ -100,7 +108,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- 4-Column Wipe Transition -->
     <div class="menu-wipe-container" id="menuWipeContainer">
         <div class="menu-wipe-panel"></div>
@@ -113,4 +121,5 @@
     <script src="./js/script.js"></script>
     <script src="./js/gallery.js"></script>
 </body>
+
 </html>
