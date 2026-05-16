@@ -1006,7 +1006,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })(window, "https://app.cal.com/embed/embed.js", "init");
 
     Cal("init", { origin: "https://app.cal.com" });
-    
+
     Cal("ui", {
         styles: { branding: { brandColor: "#ccff00" } },
         hideEventTypeDetails: false,
@@ -1017,31 +1017,31 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (e) => {
         if (e.target.closest('[data-cal-link]')) {
             e.preventDefault();
-            
+
             // Add the blur class slightly delayed so the modal has time to init
             setTimeout(() => {
                 document.body.classList.add('cal-modal-open');
             }, 50);
-            
+
             let iframeFound = false;
-            
+
             // Poll to detect when Cal.com iframe is closed/removed
             const poll = setInterval(() => {
                 const iframes = Array.from(document.querySelectorAll('iframe'));
                 const calIframe = iframes.find(ifr => ifr.src.includes('cal.com'));
-                
+
                 if (calIframe) {
                     iframeFound = true;
-                    // Check if it or any of its parents are hidden
+                    // Check if it or any of its parents are hiddenn
                     let isHidden = false;
                     let parent = calIframe;
                     while (parent && parent !== document.body && parent !== document.documentElement) {
                         const style = window.getComputedStyle(parent);
                         if (
-                            style.display === 'none' || 
-                            style.visibility === 'hidden' || 
-                            style.opacity === '0' || 
-                            parent.hasAttribute('hidden') || 
+                            style.display === 'none' ||
+                            style.visibility === 'hidden' ||
+                            style.opacity === '0' ||
+                            parent.hasAttribute('hidden') ||
                             (parent.tagName === 'DIALOG' && !parent.open) ||
                             (parent.classList && parent.classList.contains('hidden'))
                         ) {
@@ -1061,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     clearInterval(poll);
                 }
             }, 300);
-            
+
             // Safety timeout: if iframe never appears within 10 seconds, clear interval
             setTimeout(() => {
                 if (!iframeFound) {

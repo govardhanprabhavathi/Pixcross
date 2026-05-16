@@ -3581,7 +3581,7 @@ a {
     color: #000;
 }
 
-/* ==========================================================================
+/* =========================================================================
    Mobile Sticky Process Cards
    ========================================================================== */
 @media (max-width: 768px) {
@@ -3653,11 +3653,13 @@ a {
 /* ==========================================================================
    Cal.com Background Blur Effect
    ========================================================================== */
-main, header.sticky-header, .fs-menu {
+main,
+header.sticky-header,
+.fs-menu {
     transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-body.cal-modal-open main, 
+body.cal-modal-open main,
 body.cal-modal-open header.sticky-header,
 body.cal-modal-open .fs-menu {
     filter: blur(15px) brightness(0.6) !important;

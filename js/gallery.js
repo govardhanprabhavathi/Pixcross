@@ -1,10 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     const canvas = document.getElementById('galleryCanvas');
     const baseBlock = document.getElementById('baseBlock');
-    
+
     if (!canvas || !baseBlock) return;
 
-    // 1. Clone the base block 8 times to form a 3x3 grid
+    // 1. Clone the base block 8 times to form a 3x3 grid!
     // The baseBlock is in the grid (we will place it in the center visually later)
     for (let i = 0; i < 8; i++) {
         const clone = baseBlock.cloneNode(true);
@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Important: Remove IDs from cloned items so we don't have duplicate IDs
         const items = clone.querySelectorAll('.g-item');
         items.forEach(item => {
-            if(item.id) item.removeAttribute('id');
+            if (item.id) item.removeAttribute('id');
         });
         canvas.appendChild(clone);
     }
@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let startY = 0;
     let currentX = 0;
     let currentY = 0;
-    
+
     // Physics / Momentum
     let targetX = 0;
     let targetY = 0;
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Apply friction (lowered for faster stop)
             velX *= 0.85;
             velY *= 0.85;
-            
+
             targetX += velX;
             targetY += velY;
 
@@ -110,20 +110,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.target.tagName.toLowerCase() === 'a') return; // Allow link clicks if any
         isDragging = true;
         isScrolling = false;
-        
+
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
 
         startX = clientX - targetX;
         startY = clientY - targetY;
-        
+
         velX = 0;
         velY = 0;
     }
 
     function onPointerMove(e) {
         if (!isDragging) return;
-        
+
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
 
@@ -156,14 +156,14 @@ document.addEventListener('DOMContentLoaded', () => {
     viewport.addEventListener('wheel', (e) => {
         isScrolling = true;
         // Don't prevent default if we want to allow pinch zoom, but we'll prevent it to stop browser back/forward swipe
-        if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
             e.preventDefault();
         }
-        
+
         // Add to velocity (reduced from 0.5 to 0.15 for much slower scroll)
         velX -= e.deltaX * 0.15;
         velY -= e.deltaY * 0.15;
-        
+
         targetX += velX;
         targetY += velY;
     }, { passive: false });

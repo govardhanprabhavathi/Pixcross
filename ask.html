@@ -102,7 +102,7 @@
 
                 <!-- Right Column: Form -->
                 <div>
-                    <!-- Web3Forms + CRM Integration -->
+                    <!-- Web3Forms + CRM Integration! -->
                     <form id="askForm" action="https://api.web3forms.com/submit" method="POST"
                         style="display: flex; flex-direction: column; gap: 2rem;">
                         <!-- Replace with your Web3Forms Access Key -->
@@ -151,27 +151,28 @@
                     </form>
 
                     <!-- Success Message Container -->
-                    <div id="formResult" style="display: none; padding: 1.5rem; background-color: #ccff00; color: #0b0b0b; font-family: var(--font-corporate); font-size: 1rem; font-weight: 700; border-radius: 8px; margin-top: 2rem; border: 1px solid rgba(0,0,0,0.1);">
+                    <div id="formResult"
+                        style="display: none; padding: 1.5rem; background-color: #ccff00; color: #0b0b0b; font-family: var(--font-corporate); font-size: 1rem; font-weight: 700; border-radius: 8px; margin-top: 2rem; border: 1px solid rgba(0,0,0,0.1);">
                         THANK YOU! WE'LL BE IN TOUCH SHORTLY.
                     </div>
 
                     <!-- Dual Submit Interceptor Script -->
                     <script>
-                        document.addEventListener("DOMContentLoaded", function() {
+                        document.addEventListener("DOMContentLoaded", function () {
                             const form = document.getElementById('askForm');
                             const result = document.getElementById('formResult');
                             const submitBtn = form.querySelector('button[type="submit"]');
                             const originalBtnContent = submitBtn.innerHTML;
 
-                            form.addEventListener('submit', function(e) {
+                            form.addEventListener('submit', function (e) {
                                 e.preventDefault(); // Stop default browser redirect
-                                
+
                                 const formData = new FormData(form);
                                 const object = Object.fromEntries(formData);
                                 const json = JSON.stringify(object);
 
                                 submitBtn.innerHTML = "<span style='color: #fff;'>SENDING...</span>";
-                                
+
                                 // 1. Send to Web3Forms (for Email Notifications)
                                 const web3Promise = fetch('https://api.web3forms.com/submit', {
                                     method: 'POST',
@@ -185,7 +186,7 @@
                                 // 2. Send to CRM Webhook (Zapier or Make.com)
                                 const webhookUrl = 'YOUR_ZAPIER_OR_MAKE_WEBHOOK_URL_HERE'; // <-- Replace this!
                                 let webhookPromise = Promise.resolve(); // Default empty promise if not set
-                                
+
                                 if (webhookUrl !== 'YOUR_ZAPIER_OR_MAKE_WEBHOOK_URL_HERE') {
                                     webhookPromise = fetch(webhookUrl, {
                                         method: 'POST',
