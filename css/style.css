@@ -1650,7 +1650,7 @@ a {
     height: 45px;
     border-radius: 50%;
     object-fit: cover;
-    filter: grayscale(50%);
+    filter: grayscale(100%);
 }
 
 .tr-author-info h5 {
