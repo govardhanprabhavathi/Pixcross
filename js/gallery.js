@@ -77,23 +77,23 @@ document.addEventListener('DOMContentLoaded', () => {
         while (currentX > -blockWidth * 0.5) {
             currentX -= blockWidth;
             targetX -= blockWidth;
-            startX -= blockWidth; // Fix drag glitch
+            startX += blockWidth; // Inverse math fixes drag glitch
         }
         while (currentX < -blockWidth * 1.5) {
             currentX += blockWidth;
             targetX += blockWidth;
-            startX += blockWidth; // Fix drag glitch
+            startX -= blockWidth; // Inverse math fixes drag glitch
         }
 
         while (currentY > -blockHeight * 0.5) {
             currentY -= blockHeight;
             targetY -= blockHeight;
-            startY -= blockHeight; // Fix drag glitch
+            startY += blockHeight; // Inverse math fixes drag glitch
         }
         while (currentY < -blockHeight * 1.5) {
             currentY += blockHeight;
             targetY += blockHeight;
-            startY += blockHeight; // Fix drag glitch
+            startY -= blockHeight; // Inverse math fixes drag glitch
         }
 
         // Apply
@@ -160,12 +160,14 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
         }
 
-        // Add to velocity (reduced from 0.5 to 0.15 for much slower scroll)
-        velX -= e.deltaX * 0.15;
-        velY -= e.deltaY * 0.15;
-
-        targetX += velX;
-        targetY += velY;
+        // Apply delta directly to target for smooth interpolated scrolling
+        // This relies on the animate() loop's lerp for smoothness, avoiding runaway velocity
+        targetX -= e.deltaX * 1.2;
+        targetY -= e.deltaY * 1.2;
+        
+        // Zero out drag velocity so it doesn't conflict
+        velX = 0;
+        velY = 0;
     }, { passive: false });
 
 });
