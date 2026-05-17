@@ -913,7 +913,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.documentElement.style.backgroundColor = '#ffffff';
                 document.body.style.backgroundColor = '#ffffff';
                 window.location.href = href;
-            }, 800);
+            }, 400);
         });
     });
 
