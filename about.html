@@ -58,183 +58,198 @@
 
     <!-- Main Content -->
     <main>
-        <!-- About Hero Section -->
-        <section class="page-hero-section">
-            <div class="h-r2-c1">
-                <div class="rolling-text-container" style="padding-top: 15vh;">
-                    <div class="rolling-text-track">
-                        <span class="rolling-text">WHO WE ARE</span>
-                        <span class="rolling-text-separator">*</span>
-                        <span class="rolling-text">WHO WE ARE</span>
-                        <span class="rolling-text-separator">*</span>
-                        <span class="rolling-text">WHO WE ARE</span>
-                        <span class="rolling-text-separator">*</span>
-                        <span class="rolling-text">WHO WE ARE</span>
-                        <span class="rolling-text-separator">*</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Philosophy Section -->
-        <section class="about-philosophy-section" style="position:relative; z-index: 2;">
-            <div class="grid-overlay">
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
-                <div class="grid-line"></div>
+        <!-- Wrapper for content with grid -->
+        <div class="grid-content-wrapper" style="position: relative;">
+            <!-- Global Grid for rest of the website -->
+            <div class="global-grid">
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
+                <div class="grid-col"></div>
             </div>
 
-            <div style="grid-column: 1 / 5; margin-top: 10vh; margin-left: 2.5vw;">
-                <h1
-                    style="font-family: 'Anton', sans-serif; font-size: clamp(3rem, 6vw, 6rem); color: #0b0b0b; text-transform: uppercase; line-height: 1;">
-                    DRIVEN BY DESIGN. <br>POWERED BY CODE.</h1>
-            </div>
+            <!-- New Minimal About Section -->
+            <section class="minimal-contact-section"
+                style="position: relative; z-index: 2; padding-top: 20vh; padding-bottom: 5vh; color: #0b0b0b; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; background-color: transparent;">
 
-            <div style="grid-column: 2 / 5; margin-top: 5vh; margin-bottom: 10vh; padding-left: 2.5vw; z-index: 2;">
-                <p
-                    style="font-family: var(--font-corporate); font-size: clamp(1rem, 1.5vw, 1rem); color: #666; font-weight: 500; line-height: 1.6; max-width: 800px;">
-                    At Pixcross, we believe the digital space is a canvas for innovation. We don't just build websites;
-                    we craft immersive, high-performance interactive experiences that push the boundaries of what is
-                    possible on the modern web. Every pixel is intentional, every animation is deliberate, and every
-                    line of code is optimized for excellence.
-                </p>
-            </div>
-        </section>
-
-        <!-- Process Section (Replace Team Section) -->
-        <section class="about-process-section"
-            style="background-color: #f4f4f0; color: #0b0b0b; padding: 15vh 0; position: relative; z-index: 2;">
-            <div class="grid-overlay" style="border-color: rgba(0,0,0,0.05);">
-                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
-                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
-                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
-                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
-                <div class="grid-line" style="background-color: rgba(0,0,0,0.05);"></div>
-            </div>
-
-            <div class="process-heading-container"
-                style="grid-column: 1 / 5; margin-left: 2.5vw; margin-bottom: 8vh; z-index: 2;">
-                <h2
-                    style="font-family: 'Anton', sans-serif; font-size: clamp(3rem, 5vw, 5rem); color: #0b0b0b; margin: 0; line-height: 1; letter-spacing: 1px;">
-                    HOW WE DO IT</h2>
-            </div>
-
-            <div class="process-cards-container"
-                style="grid-column: 1 / 5; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3vw; padding: 0 2.5vw; z-index: 2; position: relative;">
-
-                <!-- Step 1 -->
-                <div class="process-card"
-                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
-                    <div
-                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
-                        01</div>
-                    <h3
-                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
-                        DISCOVER</h3>
-                    <p
-                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
-                        We begin by understanding your brand, audience, goals, and vision to build a strong creative
-                        foundation.
-                    </p>
+                <!-- Scaled WHO WE ARE text between grid line 1 and 5 (padding matches grid) -->
+                <div style="padding: 0 2.5vw; margin-bottom: 2rem;">
+                    <!-- Desktop View -->
+                    <svg class="desktop-hero-text" viewBox="0 0 1000 150"
+                        style="width: 100%; height: auto; display: block; overflow: visible;">
+                        <text x="0" y="120" font-family="'Montserrat', sans-serif" font-weight="900" font-size="150"
+                            textLength="1000" lengthAdjust="spacing" fill="#0b0b0b" letter-spacing="-10px">WHO WE
+                            ARE</text>
+                    </svg>
+                    <!-- Mobile View -->
+                    <h1 class="mobile-hero-text"
+                        style="font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(3.6rem, 10vw, 6rem); color: #0b0b0b; line-height: 0.9; letter-spacing: 2px; margin: 0; display: none; white-space: nowrap;">
+                        WHO WE ARE
+                    </h1>
                 </div>
 
-                <!-- Step 2 -->
-                <div class="process-card"
-                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
-                    <div
-                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
-                        02</div>
-                    <h3
-                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
-                        STRATEGIZE</h3>
-                    <p
-                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
-                        Through research and planning, we define the structure, direction, and creative approach that
-                        aligns with your brand identity.
-                    </p>
-                </div>
+                <!-- DRIVEN BY DESIGN... text with scroll fill effect -->
+                <div class="contact-new-grid"
+                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 2.5vw;">
 
-                <!-- Step 3 -->
-                <div class="process-card"
-                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
-                    <div
-                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
-                        03</div>
-                    <h3
-                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
-                        DESIGN</h3>
-                    <p
-                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
-                        We craft polished, high-performance visuals and interfaces designed to create engaging and
-                        memorable user experiences.
-                    </p>
-                </div>
+                    <!-- Col 1 & 2: Tagline & Paragraph -->
+                    <div class="cng-col"
+                        style="grid-column: 1 / 3; padding: 0 2rem 2rem 0; display: flex; flex-direction: column; justify-content: center; min-height: auto;">
 
-                <!-- Step 4 -->
-                <div class="process-card"
-                    style="position: relative; padding: 2.5rem 1.5rem; border-top: 1px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 1rem; transition: background-color 0.3s ease; background-color: #f4f4f0;">
-                    <div
-                        style="font-family: 'Anton', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.05); position: absolute; top: 1rem; right: 1rem; line-height: 1; z-index: 0; transition: color 0.3s ease;">
-                        04</div>
-                    <h3
-                        style="font-family: 'Anton', sans-serif; font-size: 2rem; margin: 0; color: #ccff00; z-index: 1; letter-spacing: 1px;">
-                        DELIVER</h3>
-                    <p
-                        style="font-family: var(--font-corporate); color: #555; font-weight: 500; font-size: 0.95rem; line-height: 1.6; z-index: 1;">
-                        From final assets to launch-ready experiences, we deliver optimized solutions built to help
-                        brands grow and stand out digitally.
-                    </p>
-                </div>
+                        <h1
+                            style="margin: 0 0 2rem 0; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2rem, 4vw, 5rem); text-transform: uppercase; color: #0b0b0b; line-height: 1.1; letter-spacing: -1px; text-align: left;">
+                            DRIVEN BY DESIGN.<br>POWERED BY CODE.
+                        </h1>
 
-            </div>
-        </section>
-        <!-- Footer Section -->
-
-
-        <!-- Huge Glitch Text Section -->
-        <section class="huge-text-section">
-            <div class="huge-text-inner" id="asciiArtContainer">
-                <!-- ASCII art injected via JS -->
-            </div>
-        </section>
-
-        <!-- Sub Footer Section -->
-        <section class="sub-footer-section">
-            <div class="sub-footer-inner">
-                <!-- Top Row -->
-                <div class="sf-row-top">
-                    <div class="sf-logo-large">PIXCROSS</div>
-                    <div class="sf-nav">
-                        <a href="./index.html" class="sf-nav-link">HOME</a>
-                        <a href="./about.html" class="sf-nav-link">ABOUT</a>
-                        <a href="./work.html" class="sf-nav-link">WORK</a>
-                        <a href="./contact.html" class="sf-nav-link">CONTACT</a>
-                        <a href="./404.html" class="sf-nav-link">404</a>
+                        <p
+                            style="font-family: var(--font-corporate); font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; font-weight: 500; color: #444; max-width: 90%; margin: 0;">
+                            At Pixcross, we believe the digital space is a canvas for innovation. We don't just build
+                            websites; we craft immersive, high-performance interactive experiences that push the
+                            boundaries
+                            of what is possible on the modern web. Every pixel is intentional, every animation is
+                            deliberate, and every line of code is optimized for excellence.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Bottom Row -->
-                <div class="sf-row-bottom">
-                    <div class="sf-col-left">
-                        <a href="./privacy.html" class="sf-link">PRIVACY POLICY</a>
-                    </div>
-                    <div class="sf-col-center">
-                        <div class="sf-framer">
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                            </svg>
-                            BUILT BY PIXCROSS
+                <!-- "HOW WE DO IT" huge text row -->
+                <div style="padding: 10vh 2.5vw 0 2.5vw; width: 100%;">
+                    <h2
+                        style="font-family: 'Montserrat', sans-serif; font-size: clamp(3.5rem, 11.7vw, 14rem); font-weight: 900; color: #1e1e1e; margin: 0; line-height: 1; letter-spacing: 2px; text-align: center; text-transform: uppercase; white-space: nowrap;">
+                        HOW WE DO IT
+                    </h2>
+                </div>
+
+                <!-- HOW WE DO IT CARDS -->
+                <div class="contact-new-grid hwdi-cards"
+                    style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 95vw; margin-left: 2.5vw; padding: 0; margin-top: clamp(2rem, 5vh, 5rem);">
+
+                    <!-- Card 1 -->
+                    <div
+                        style="background-color: #1e1e1e; border-left: 1px solid rgba(255,255,255,0.2); border-right: 1px solid rgba(255,255,255,0.2); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem); min-height: clamp(350px, 50vh, 500px);">
+                        <div>
+                            <h3
+                                style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 3.5vw, 2.2rem); letter-spacing: 1px; text-align: center; margin-bottom: 2rem; font-weight: 900; text-transform: uppercase; word-break: break-word;">
+                                DISCOVER
+                            </h3>
+                            <p
+                                style="font-family: var(--font-corporate); color: #ffffff; font-size: clamp(0.85rem, 2vw, 1.1rem); line-height: 1.6; text-align: center; font-weight: 500; margin: 0;">
+                                We begin by understanding your brand, audience, goals, and vision to build a strong
+                                creative foundation.
+                            </p>
+                        </div>
+                        <div
+                            style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(4rem, 12vw, 8rem); text-align: center; line-height: 0.8; margin-top: 3rem; font-weight: 900;">
+                            01
                         </div>
                     </div>
-                    <div class="sf-col-right">
-                        <a href="./terms.html" class="sf-link">TERMS OF SERVE</a>
+
+                    <!-- Card 2 -->
+                    <div
+                        style="background-color: #1e1e1e; border-right: 1px solid rgba(255,255,255,0.2); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem); min-height: clamp(350px, 50vh, 500px);">
+                        <div>
+                            <h3
+                                style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 3.5vw, 2.2rem); letter-spacing: 1px; text-align: center; margin-bottom: 2rem; font-weight: 900; text-transform: uppercase; word-break: break-word;">
+                                STRATEGIZE
+                            </h3>
+                            <p
+                                style="font-family: var(--font-corporate); color: #ffffff; font-size: clamp(0.85rem, 2vw, 1.1rem); line-height: 1.6; text-align: center; font-weight: 500; margin: 0;">
+                                Through research and planning, we define the structure, direction, and creative approach
+                                that aligns with your brand identity.
+                            </p>
+                        </div>
+                        <div
+                            style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(4rem, 12vw, 8rem); text-align: center; line-height: 0.8; margin-top: 3rem; font-weight: 900;">
+                            02
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        style="background-color: #1e1e1e; border-right: 1px solid rgba(255,255,255,0.2); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem); min-height: clamp(350px, 50vh, 500px);">
+                        <div>
+                            <h3
+                                style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 3.5vw, 2.2rem); letter-spacing: 1px; text-align: center; margin-bottom: 2rem; font-weight: 900; text-transform: uppercase; word-break: break-word;">
+                                DESIGN
+                            </h3>
+                            <p
+                                style="font-family: var(--font-corporate); color: #ffffff; font-size: clamp(0.85rem, 2vw, 1.1rem); line-height: 1.6; text-align: center; font-weight: 500; margin: 0;">
+                                We craft polished, high-performance visuals and interfaces designed to create engaging
+                                and memorable user experiences.
+                            </p>
+                        </div>
+                        <div
+                            style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(4rem, 12vw, 8rem); text-align: center; line-height: 0.8; margin-top: 3rem; font-weight: 900;">
+                            03
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div
+                        style="background-color: #1e1e1e; border-right: 1px solid rgba(255,255,255,0.2); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem); min-height: clamp(350px, 50vh, 500px);">
+                        <div>
+                            <h3
+                                style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 3.5vw, 2.2rem); letter-spacing: 1px; text-align: center; margin-bottom: 2rem; font-weight: 900; text-transform: uppercase; word-break: break-word;">
+                                DELIVER
+                            </h3>
+                            <p
+                                style="font-family: var(--font-corporate); color: #ffffff; font-size: clamp(0.85rem, 2vw, 1.1rem); line-height: 1.6; text-align: center; font-weight: 500; margin: 0;">
+                                From final assets to launch-ready experiences, we deliver optimized solutions built to
+                                help brands grow and stand out digitally.
+                            </p>
+                        </div>
+                        <div
+                            style="color: #ccff00; font-family: 'Montserrat', sans-serif; font-size: clamp(4rem, 12vw, 8rem); text-align: center; line-height: 0.8; margin-top: 3rem; font-weight: 900;">
+                            04
+                        </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+            <!-- Footer Section -->
+
+
+            <!-- Huge Glitch Text Section -->
+            <section class="huge-text-section">
+                <div class="huge-text-inner" id="asciiArtContainer">
+                    <!-- ASCII art injected via JS -->
+                </div>
+            </section>
+
+            <!-- Sub Footer Section -->
+            <section class="sub-footer-section">
+                <div class="sub-footer-inner">
+                    <!-- Top Row -->
+                    <div class="sf-row-top">
+                        <div class="sf-logo-large">PIXCROSS</div>
+                        <div class="sf-nav">
+                            <a href="./index.html" class="sf-nav-link">HOME</a>
+                            <a href="./about.html" class="sf-nav-link">ABOUT</a>
+                            <a href="./work.html" class="sf-nav-link">WORK</a>
+                            <a href="./contact.html" class="sf-nav-link">CONTACT</a>
+                            <a href="./404.html" class="sf-nav-link">404</a>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Row -->
+                    <div class="sf-row-bottom">
+                        <div class="sf-col-left">
+                            <a href="./privacy.html" class="sf-link">PRIVACY POLICY</a>
+                        </div>
+                        <div class="sf-col-center">
+                            <div class="sf-framer">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                </svg>
+                                BUILT BY PIXCROSS
+                            </div>
+                        </div>
+                        <div class="sf-col-right">
+                            <a href="./terms.html" class="sf-link">TERMS OF SERVE</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -286,10 +301,14 @@
 
                 <div class="fs-menu-socials">
                     <div class="fs-menu-socials-title">[SOCIALS]</div>
-                    <a href="https://x.com/Pixcrossstudio" target="_blank" rel="noopener noreferrer" class="fs-menu-social-link"><span>1.0</span> X / TWITTER</a>
-                    <a href="https://www.instagram.com/pix.cross" target="_blank" rel="noopener noreferrer" class="fs-menu-social-link"><span>1.2</span> INSTAGRAM</a>
-                    <a href="https://www.linkedin.com/in/govardhan-yasani" target="_blank" rel="noopener noreferrer" class="fs-menu-social-link"><span>1.1</span> LINKEDIN</a>
-                    <a href="https://dribbble.com/pixcross" target="_blank" rel="noopener noreferrer" class="fs-menu-social-link"><span>1.3</span> DRIBBBLE</a>
+                    <a href="https://x.com/Pixcrossstudio" target="_blank" rel="noopener noreferrer"
+                        class="fs-menu-social-link"><span>1.0</span> X / TWITTER</a>
+                    <a href="https://www.instagram.com/pix.cross" target="_blank" rel="noopener noreferrer"
+                        class="fs-menu-social-link"><span>1.2</span> INSTAGRAM</a>
+                    <a href="https://www.linkedin.com/in/govardhan-yasani" target="_blank" rel="noopener noreferrer"
+                        class="fs-menu-social-link"><span>1.1</span> LINKEDIN</a>
+                    <a href="https://dribbble.com/pixcross" target="_blank" rel="noopener noreferrer"
+                        class="fs-menu-social-link"><span>1.3</span> DRIBBBLE</a>
                 </div>
             </div>
         </div>

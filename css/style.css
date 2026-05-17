@@ -24,7 +24,7 @@
 }
 
 html {
-    background-color: #ffffff;
+    background-color: #f4f4f0;
 }
 
 body {
@@ -3702,6 +3702,24 @@ body.cal-modal-open .fs-menu {
 
     .contact-new-grid {
         grid-template-columns: 1fr !important;
+    }
+
+    .hwdi-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 0 !important;
+    }
+
+    .hwdi-cards > div {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hwdi-cards > div:nth-child(3),
+    .hwdi-cards > div:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .hwdi-cards > div:nth-child(3) {
+        border-left: 1px solid rgba(255, 255, 255, 0.2) !important;
     }
 
     .cng-col {
