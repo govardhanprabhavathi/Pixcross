@@ -2534,16 +2534,11 @@ a {
 
     /* Back to Top */
     .f-r5-c4 {
-        grid-column: 4 / 5;
-        grid-row: 11;
-        margin-top: 1.5rem;
-        justify-content: flex-end;
-        align-items: flex-end;
+        display: none;
     }
 
     .back-to-top-btn {
-        white-space: nowrap;
-        margin-bottom: 0.25rem;
+        display: none;
     }
 
     .contact-form-grid {
