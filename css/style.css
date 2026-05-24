@@ -1050,8 +1050,8 @@ a {
         height: 160px;
     }
 
-    .bento-row-bottom .bento-vid-card.c-neon-green {
-        height: 240px;
+    .bento-row-bottom .bento-vid-card.c-black {
+        height: 260px;
     }
 
     .bento-vid-card {
@@ -3740,6 +3740,7 @@ body.cal-modal-open .fs-menu {
         margin-top: 0 !important;
     }
 }
+
 \n
 /* Mobile gallery positions from editor */
 @media (max-width: 768px) {
@@ -3747,26 +3748,105 @@ body.cal-modal-open .fs-menu {
         width: 260vw;
         height: 180vh;
     }
-    .g-item.i1 { left: 1.18%; top: 5.1%; }
-    .g-item.i4 { left: 48.12%; top: 11.7%; }
-    .g-item.i5 { left: 68.36%; top: 5.67%; }
-    .g-item.i6 { left: 1.45%; top: 16.5%; }
-    .g-item.i7 { left: 17.53%; top: 23%; }
-    .g-item.i8 { left: 36.31%; top: 27.18%; }
-    .g-item.i9 { left: 59.74%; top: 28.85%; }
-    .g-item.i10 { left: 73.34%; top: 13.17%; }
-    .g-item.i11 { left: 1.96%; top: 32.82%; }
-    .g-item.i12 { left: 17.64%; top: 35.8%; }
-    .g-item.i13 { left: 37.58%; top: 38.51%; }
-    .g-item.i14 { left: 57.71%; top: 44.17%; }
-    .g-item.i16 { left: 2.79%; top: 51.88%; }
-    .g-item.i17 { left: 23.14%; top: 54.21%; }
-    .g-item.i18 { left: 43.89%; top: 56.25%; }
+
+    .g-item.i1 {
+        left: 1.18%;
+        top: 5.1%;
+    }
+
+    .g-item.i4 {
+        left: 48.12%;
+        top: 11.7%;
+    }
+
+    .g-item.i5 {
+        left: 68.36%;
+        top: 5.67%;
+    }
+
+    .g-item.i6 {
+        left: 1.45%;
+        top: 16.5%;
+    }
+
+    .g-item.i7 {
+        left: 17.53%;
+        top: 23%;
+    }
+
+    .g-item.i8 {
+        left: 36.31%;
+        top: 27.18%;
+    }
+
+    .g-item.i9 {
+        left: 59.74%;
+        top: 28.85%;
+    }
+
+    .g-item.i10 {
+        left: 73.34%;
+        top: 13.17%;
+    }
+
+    .g-item.i11 {
+        left: 1.96%;
+        top: 32.82%;
+    }
+
+    .g-item.i12 {
+        left: 17.64%;
+        top: 35.8%;
+    }
+
+    .g-item.i13 {
+        left: 37.58%;
+        top: 38.51%;
+    }
+
+    .g-item.i14 {
+        left: 57.71%;
+        top: 44.17%;
+    }
+
+    .g-item.i16 {
+        left: 2.79%;
+        top: 51.88%;
+    }
+
+    .g-item.i17 {
+        left: 23.14%;
+        top: 54.21%;
+    }
+
+    .g-item.i18 {
+        left: 43.89%;
+        top: 56.25%;
+    }
 
     /* Packing the un-edited images to fill remaining gaps */
-    .g-item.i2 { left: 20%; top: 45%; }
-    .g-item.i3 { left: 35%; top: 12%; }
-    .g-item.i15 { left: 65%; top: 55%; }
-    .g-item.i19 { left: 10%; top: 45%; }
-    .g-item.i20 { left: 78%; top: 35%; }
+    .g-item.i2 {
+        left: 20%;
+        top: 45%;
+    }
+
+    .g-item.i3 {
+        left: 35%;
+        top: 12%;
+    }
+
+    .g-item.i15 {
+        left: 65%;
+        top: 55%;
+    }
+
+    .g-item.i19 {
+        left: 10%;
+        top: 45%;
+    }
+
+    .g-item.i20 {
+        left: 78%;
+        top: 35%;
+    }
 }
