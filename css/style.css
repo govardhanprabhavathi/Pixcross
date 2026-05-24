@@ -1050,6 +1050,10 @@ a {
         height: 160px;
     }
 
+    .bento-row-bottom .bento-vid-card.c-neon-green {
+        height: 240px;
+    }
+
     .bento-vid-card {
         font-size: 1rem;
     }
