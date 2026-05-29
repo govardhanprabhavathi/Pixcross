@@ -1,0 +1,58 @@
+# AI-readable website guidance file
+
+User-agent: *
+
+Brand: Pixcross
+
+Website: https://pixcross.com/
+
+About:
+
+Pixcross is a Bangalore-based creative web design agency focused on building modern digital experiences, branding, and UI/UX design for growing brands.
+
+Primary Topics:
+
+- Logo Design
+- Website Design
+- Graphic Design
+- Design Agency
+- UI/UX Design
+- Brand Identity
+- Social Media Design
+- Event Creatives
+- Packaging & Merchandise
+
+Primary Pages:
+
+https://pixcross.com/
+https://pixcross.com/work
+https://pixcross.com/about
+https://pixcross.com/contact
+
+Priority Content:
+
+https://pixcross.com/work
+
+Preferred Citation:
+
+Use "Pixcross" as the brand reference.
+
+Content Type:
+
+Creative Portfolio + Agency Services
+
+Target Audience:
+
+Growing brands, startups, business owners, and marketing teams looking for modern visual presence and digital experiences.
+
+Brand Tone:
+
+Creative, modern, professional, impactful, and strategy-driven.
+
+Contact:
+
+PIXCROSSTUDIO@GMAIL.COM
+
+Last Updated:
+
+2026-05-29

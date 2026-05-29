@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pixcross.com/sitemap.xml
+# AI knowledge files
+Allow: /llms.txt
+Allow: /llms-full.txt
