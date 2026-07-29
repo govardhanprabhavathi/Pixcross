@@ -25,6 +25,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="icon" href="/favicon.ico">
+    <link rel="canonical" href="https://pixcross.com/" />
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +40,70 @@
       "@type": "WebSite",
       "name": "Pixcross",
       "url": "https://pixcross.com/"
+    }
+    </script>
+
+    <!-- JSON-LD AEO Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pixcross.com/#organization",
+          "name": "Pixcross",
+          "url": "https://pixcross.com/",
+          "logo": "https://pixcross.com/android-chrome-512x512.png",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "PIXCROSSTUDIO@GMAIL.COM",
+            "contactType": "customer service"
+          }
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://pixcross.com/#localbusiness",
+          "name": "Pixcross Web Design Agency",
+          "image": "https://pixcross.com/assets/og-image.jpg",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bangalore",
+            "addressRegion": "Karnataka",
+            "addressCountry": "IN"
+          },
+          "telephone": "+919380519172",
+          "url": "https://pixcross.com/"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does Pixcross do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pixcross is a creative web design agency specializing in modern websites, branding, UI/UX design, and digital experiences for growing brands."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Where is Pixcross located?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Pixcross is based in Bangalore, Karnataka, India."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What kind of services do you offer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We offer UI/UX design, brand identity, social media design, logos, event creatives, packaging, merchandise, and creative strategy."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 </head>
@@ -87,11 +152,13 @@
                         var lg = document.getElementById('lgVideo');
                         var sm = document.getElementById('smVideo');
                         if (window.innerWidth > 1024) {
-                            lg.innerHTML = '<source src="./assets/lg_xl_hero_bg.mp4" type="video/mp4">';
+                            lg.src = './assets/lg_xl_hero_bg.mp4';
                             lg.load();
+                            lg.play().catch(e => console.log("Auto-play prevented", e));
                         } else {
-                            sm.innerHTML = '<source src="./assets/sm_md_hero_bg.mp4" type="video/mp4">';
+                            sm.src = './assets/sm_md_hero_bg.mp4';
                             sm.load();
+                            sm.play().catch(e => console.log("Auto-play prevented", e));
                         }
                     </script>
                 </div>
@@ -201,9 +268,7 @@
                     </h2>
 
                     <div class="who-we-are-video">
-                        <video autoplay loop muted playsinline>
-                            <source src="./assets/pix.intro.mp4" type="video/mp4">
-                        </video>
+                        <video src="./assets/pix.intro.mp4" autoplay loop muted playsinline></video>
                     </div>
 
                     <div class="who-we-are-content-right">
@@ -283,31 +348,21 @@
                         <div class="bento-left">
                             <div class="bento-row-top">
                                 <div class="bento-vid-card c-light-green reveal-blur">
-                                    <video autoplay loop muted playsinline>
-                                        <source src="./assets/uiuxvid.mp4" type="video/mp4">
-                                    </video>
+                                    <video src="./assets/uiuxvid.mp4" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-dark-grey reveal-blur">
-                                    <video autoplay loop muted playsinline>
-                                        <source src="./assets/webdesignvid.mp4" type="video/mp4">
-                                    </video>
+                                    <video src="./assets/webdesignvid.mp4" autoplay loop muted playsinline></video>
                                 </div>
                             </div>
                             <div class="bento-row-bottom">
                                 <div class="bento-vid-card c-neon-green reveal-blur">
-                                    <video autoplay loop muted playsinline>
-                                        <source src="./assets/logosvid.mp4" type="video/mp4">
-                                    </video>
+                                    <video src="./assets/logosvid.mp4" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-med-grey reveal-blur">
-                                    <video autoplay loop muted playsinline>
-                                        <source src="./assets/brandidentityvid.mp4" type="video/mp4">
-                                    </video>
+                                    <video src="./assets/brandidentityvid.mp4" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-black reveal-blur">
-                                    <video autoplay loop muted playsinline>
-                                        <source src="./assets/socialmediavid.mp4" type="video/mp4">
-                                    </video>
+                                    <video src="./assets/socialmediavid.mp4" autoplay loop muted playsinline></video>
                                 </div>
                             </div>
                         </div>
@@ -626,6 +681,46 @@
                 </div>
             </section>
 
+            
+            <!-- FAQ Section for AEO -->
+            <section class="reach-out-section" style="background-color: #1a1a1a; border-top: 1px solid rgba(255,255,255,0.05);">
+                <div class="reach-out-inner">
+                    <!-- Quote in Col 2 -->
+                    <div class="ro-quote-col">
+                        <span class="ro-quote" style="color: #ccff00;">?</span>
+                    </div>
+                    <!-- Text spanning Col 2 to 4 -->
+                    <div class="ro-text-col">
+                        <div class="ro-content">
+                            <div class="ro-header" style="color: #a0a0a0; margin-bottom: 2rem;">FREQUENTLY ASKED QUESTIONS</div>
+                            
+                            <div class="faq-accordion-container">
+                                <details class="faq-item">
+                                    <summary class="faq-question">WHAT DOES PIXCROSS DO?</summary>
+                                    <div class="faq-answer">
+                                        <p>Pixcross is a creative web design agency specializing in modern websites, branding, UI/UX design, and digital experiences for growing brands.</p>
+                                    </div>
+                                </details>
+                                
+                                <details class="faq-item">
+                                    <summary class="faq-question">WHERE IS PIXCROSS LOCATED?</summary>
+                                    <div class="faq-answer">
+                                        <p>Pixcross is a web design and branding agency based in Bangalore, Karnataka, India.</p>
+                                    </div>
+                                </details>
+                                
+                                <details class="faq-item">
+                                    <summary class="faq-question">WHAT KIND OF SERVICES DO YOU OFFER?</summary>
+                                    <div class="faq-answer">
+                                        <p>We offer UI/UX design, brand identity, social media design, logos, event creatives, packaging, merchandise, and creative strategy.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Footer Section -->
             <footer class="footer-section">
                 <form id="newsletterForm" class="footer-inner">
@@ -731,6 +826,8 @@
                         </div>
                         <div class="sf-col-right">
                             <a href="./terms.html" class="sf-link">TERMS OF SERVE</a>
+                            <span style="color: #666; margin: 0 10px;">|</span>
+                            <a rel="ai-search" href="/llms.txt" class="sf-link">AI</a>
                         </div>
                     </div>
                 </div>
@@ -775,8 +872,11 @@
                     <a href="./index.html" class="fs-menu-link" data-text="HOME"><span>HOME</span></a>
                     <a href="./about.html" class="fs-menu-link" data-text="ABOUT"><span>ABOUT</span></a>
                     <a href="./work.html" class="fs-menu-link" data-text="WORK"><span>WORK</span></a>
+                    <a href="./web-design.html" class="fs-menu-link" data-text="WEB DESIGN"><span>WEB DESIGN</span></a>
+                    <a href="./logo-design.html" class="fs-menu-link" data-text="LOGO DESIGN"><span>LOGO DESIGN</span></a>
+                    <a href="./ui-ux-design.html" class="fs-menu-link" data-text="UI/UX DESIGN"><span>UI/UX DESIGN</span></a>
+                    <a href="./blog.html" class="fs-menu-link" data-text="BLOG"><span>BLOG</span></a>
                     <a href="./contact.html" class="fs-menu-link" data-text="CONTACT"><span>CONTACT</span></a>
-                    <a href="./404.html" class="fs-menu-link" data-text="404"><span>404</span></a>
                 </div>
 
                 <div class="fs-menu-contact">

@@ -1072,3 +1072,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// FAQ Accordion Logic
+document.addEventListener('DOMContentLoaded', () => {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        item.addEventListener('toggle', (event) => {
+            if (item.open) {
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.open) {
+                        otherItem.removeAttribute('open');
+                    }
+                });
+            }
+        });
+    });
+});
+
+// Force video playback (fixes local loading issues)
+document.addEventListener('DOMContentLoaded', () => {
+    const videos = document.querySelectorAll('video');
+    videos.forEach(video => {
+        // Attempt to play explicitly
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.log("Autoplay was prevented:", error);
+            });
+        }
+    });
+});
