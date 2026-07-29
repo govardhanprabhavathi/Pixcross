@@ -143,9 +143,13 @@
                 <!-- Background Videos -->
                 <div class="video-container">
                     <!-- Large Screens -->
-                    <video id="lgVideo" class="bg-video lg-video" src="./assets/lg_xl_hero_bg.mp4?v=3" autoplay loop muted playsinline></video>
+                    <video id="lgVideo" class="bg-video lg-video" autoplay loop muted playsinline preload="auto">
+                        <source src="/assets/lg_xl_hero_bg.mp4?v=4" type="video/mp4">
+                    </video>
                     <!-- Small Screens -->
-                    <video id="smVideo" class="bg-video sm-video" src="./assets/sm_md_hero_bg.mp4?v=3" autoplay loop muted playsinline></video>
+                    <video id="smVideo" class="bg-video sm-video" autoplay loop muted playsinline preload="auto">
+                        <source src="/assets/sm_md_hero_bg.mp4?v=4" type="video/mp4">
+                    </video>
                 </div>
 
                 <!-- Overlay to darken video if needed -->
