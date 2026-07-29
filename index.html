@@ -151,12 +151,12 @@
                     <script>
                         var lg = document.getElementById('lgVideo');
                         var sm = document.getElementById('smVideo');
-                        if (window.innerWidth > 1024) {
-                            lg.src = './assets/lg_xl_hero_bg.mp4';
+                        if (window.innerWidth > 768) {
+                            lg.src = './assets/lg_xl_hero_bg.mp4?v=2';
                             lg.load();
                             lg.play().catch(e => console.log("Auto-play prevented", e));
                         } else {
-                            sm.src = './assets/sm_md_hero_bg.mp4';
+                            sm.src = './assets/sm_md_hero_bg.mp4?v=2';
                             sm.load();
                             sm.play().catch(e => console.log("Auto-play prevented", e));
                         }
@@ -268,7 +268,7 @@
                     </h2>
 
                     <div class="who-we-are-video">
-                        <video src="./assets/pix.intro.mp4" autoplay loop muted playsinline></video>
+                        <video src="./assets/pix.intro.mp4?v=2" autoplay loop muted playsinline></video>
                     </div>
 
                     <div class="who-we-are-content-right">
@@ -348,21 +348,21 @@
                         <div class="bento-left">
                             <div class="bento-row-top">
                                 <div class="bento-vid-card c-light-green reveal-blur">
-                                    <video src="./assets/uiuxvid.mp4" autoplay loop muted playsinline></video>
+                                    <video src="./assets/uiuxvid.mp4?v=2" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-dark-grey reveal-blur">
-                                    <video src="./assets/webdesignvid.mp4" autoplay loop muted playsinline></video>
+                                    <video src="./assets/webdesignvid.mp4?v=2" autoplay loop muted playsinline></video>
                                 </div>
                             </div>
                             <div class="bento-row-bottom">
                                 <div class="bento-vid-card c-neon-green reveal-blur">
-                                    <video src="./assets/logosvid.mp4" autoplay loop muted playsinline></video>
+                                    <video src="./assets/logosvid.mp4?v=2" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-med-grey reveal-blur">
-                                    <video src="./assets/brandidentityvid.mp4" autoplay loop muted playsinline></video>
+                                    <video src="./assets/brandidentityvid.mp4?v=2" autoplay loop muted playsinline></video>
                                 </div>
                                 <div class="bento-vid-card c-black reveal-blur">
-                                    <video src="./assets/socialmediavid.mp4" autoplay loop muted playsinline></video>
+                                    <video src="./assets/socialmediavid.mp4?v=2" autoplay loop muted playsinline></video>
                                 </div>
                             </div>
                         </div>
@@ -683,7 +683,7 @@
 
             
             <!-- FAQ Section for AEO -->
-            <section class="reach-out-section" style="background-color: #1a1a1a; border-top: 1px solid rgba(255,255,255,0.05);">
+            <section class="reach-out-section faq-reach-out-section" style="background-color: #1a1a1a; border-top: 1px solid rgba(255,255,255,0.05);">
                 <div class="reach-out-inner">
                     <!-- Quote in Col 2 -->
                     <div class="ro-quote-col">

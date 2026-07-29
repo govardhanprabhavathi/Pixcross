@@ -2104,7 +2104,7 @@ a {
     }
 
     .ro-text-col {
-        grid-column: 2 / 4;
+        grid-column: 1 / 5;
         grid-row: 1;
         display: flex;
         flex-direction: column;
