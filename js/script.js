@@ -47,10 +47,22 @@ document.addEventListener('DOMContentLoaded', () => {
                             panel.style.transform = 'translateY(-100%)';
                         });
 
+                        const heroLogoContainer = document.querySelector('.hero-logo-container');
+                        if (heroLogoContainer) {
+                            heroLogoContainer.classList.add('is-visible');
+                            heroLogoContainer.style.opacity = '1';
+                            heroLogoContainer.style.visibility = 'visible';
+                        }
+
                         // 5. Cleanup
                         setTimeout(() => {
                             hpPreloader.style.display = 'none';
                             document.body.style.overflow = '';
+                            if (heroLogoContainer) {
+                                heroLogoContainer.classList.add('is-visible');
+                                heroLogoContainer.style.opacity = '1';
+                                heroLogoContainer.style.visibility = 'visible';
+                            }
                             // Dispatch scroll event to fix any sticky states
                             window.dispatchEvent(new Event('scroll'));
                         }, 900);
@@ -58,6 +70,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 1000); // Text visible duration
             }, 900); // Time to cover screen
         }, 500); // Initial delay to show the solid white screen before green wipes up
+    } else {
+        const heroLogoContainer = document.querySelector('.hero-logo-container');
+        if (heroLogoContainer) {
+            heroLogoContainer.classList.add('is-visible');
+            heroLogoContainer.style.opacity = '1';
+            heroLogoContainer.style.visibility = 'visible';
+        }
     }
 
     // Menu Interaction with Staggered Wipe & Glitch

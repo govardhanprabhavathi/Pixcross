@@ -23,7 +23,6 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="manifest" href="/site.webmanifest">
     <link rel="icon" href="/favicon.ico">
     <link rel="canonical" href="https://pixcross.com/" />
     <!-- Google Fonts -->
@@ -86,6 +85,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transition: opacity 0.5s ease;
+        }
+        .hero-logo-container.is-visible {
+            opacity: 1 !important;
+            visibility: visible !important;
         }
         .hero-logo {
             width: 20vw !important;
@@ -233,7 +239,7 @@
                 <div class="video-overlay"></div>
 
                 <!-- Centered Fixed Logo -->
-                <div class="hero-logo-container" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, calc(-50% - 10px)); z-index: 10; display: flex; justify-content: center; align-items: center;">
+                <div class="hero-logo-container" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, calc(-50% - 10px)); z-index: 10; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.5s ease;">
                     <img src="./assets/hero_logo.png" alt="Pixcross Logo" class="hero-logo" width="1563" height="1563" style="width: 20vw; max-width: 1200px; height: auto;" loading="eager">
                     <h2 class="hero-negative-text">Every Pixel With Purpose</h2>
                 </div>
