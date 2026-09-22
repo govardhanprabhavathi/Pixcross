@@ -4,7 +4,7 @@ User-agent: *
 
 Brand: Pixcross
 
-Website: https://pixcross.com/
+Website: https://www.pixcross.com/
 
 About:
 
@@ -24,14 +24,14 @@ Primary Topics:
 
 Primary Pages:
 
-https://pixcross.com/
-https://pixcross.com/work
-https://pixcross.com/about
-https://pixcross.com/contact
+https://www.pixcross.com/
+https://www.pixcross.com/work
+https://www.pixcross.com/about
+https://www.pixcross.com/contact
 
 Priority Content:
 
-https://pixcross.com/work
+https://www.pixcross.com/work
 
 Preferred Citation:
 

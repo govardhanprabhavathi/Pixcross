@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixcross.com/sitemap.xml
+Sitemap: https://www.pixcross.com/sitemap.xml
 # AI knowledge files
 Allow: /llms.txt
 Allow: /llms-full.txt

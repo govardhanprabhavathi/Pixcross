@@ -82,19 +82,19 @@ Avoid generic, template-driven language or overly technical jargon that lacks cr
 
 Homepage:
 
-https://pixcross.com/
+https://www.pixcross.com/
 
 Work/Portfolio:
 
-https://pixcross.com/work
+https://www.pixcross.com/work
 
 About:
 
-https://pixcross.com/about
+https://www.pixcross.com/about
 
 Contact:
 
-https://pixcross.com/contact
+https://www.pixcross.com/contact
 
 ---
 

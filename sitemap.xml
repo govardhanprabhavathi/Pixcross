@@ -1,23 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pixcross.com/</loc>
-    <lastmod>2026-05-17</lastmod>
+    <loc>https://www.pixcross.com/</loc>
+    <lastmod>2026-09-22</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://pixcross.com/about.html</loc>
-    <lastmod>2026-05-17</lastmod>
+    <loc>https://www.pixcross.com/work</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/about</loc>
+    <lastmod>2026-09-22</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://pixcross.com/work.html</loc>
-    <lastmod>2026-05-17</lastmod>
+    <loc>https://www.pixcross.com/webdesign</loc>
+    <lastmod>2026-09-22</lastmod>
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://pixcross.com/contact.html</loc>
-    <lastmod>2026-05-17</lastmod>
+    <loc>https://www.pixcross.com/logos</loc>
+    <lastmod>2026-09-22</lastmod>
     <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/uiux</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/contact</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/blog</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/ask</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/privacy</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://www.pixcross.com/terms</loc>
+    <lastmod>2026-09-22</lastmod>
+    <priority>0.40</priority>
   </url>
 </urlset>

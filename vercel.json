@@ -1,4 +1,36 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/logo-design",
+      "destination": "/logos",
+      "permanent": true
+    },
+    {
+      "source": "/logo-design.html",
+      "destination": "/logos",
+      "permanent": true
+    },
+    {
+      "source": "/web-design",
+      "destination": "/webdesign",
+      "permanent": true
+    },
+    {
+      "source": "/web-design.html",
+      "destination": "/webdesign",
+      "permanent": true
+    },
+    {
+      "source": "/ui-ux-design",
+      "destination": "/uiux",
+      "permanent": true
+    },
+    {
+      "source": "/ui-ux-design.html",
+      "destination": "/uiux",
+      "permanent": true
+    }
+  ]
 }
